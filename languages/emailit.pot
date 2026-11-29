@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Emailit 1.0.0\n"
+"Project-Id-Version: Emailit 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/emailit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T11:34:10+00:00\n"
+"POT-Creation-Date: 2026-11-29T11:37:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: emailit\n"
@@ -17,8 +17,10 @@ msgstr ""
 #. Plugin Name of the plugin
 #. Author of the plugin
 #: emailit.php
-#: includes/admin/class-admin.php:76
+#: includes/admin/class-admin.php:77
 #: includes/admin/class-settings-page.php:57
+#: includes/integrations/class-woocommerce-consent.php:349
+#: includes/integrations/class-woocommerce-consent.php:390
 msgid "Emailit"
 msgstr ""
 
@@ -37,157 +39,157 @@ msgstr ""
 msgid "https://emailit.com"
 msgstr ""
 
-#: includes/admin/class-admin.php:77
+#: includes/admin/class-admin.php:78
 msgid "Emailit settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:77
-#: includes/admin/class-admin.php:135
-#: includes/admin/class-integrations-page.php:42
+#: includes/admin/class-admin.php:78
+#: includes/admin/class-admin.php:136
+#: includes/admin/class-integrations-page.php:44
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:78
+#: includes/admin/class-admin.php:79
 #: includes/admin/class-log-page.php:93
 #: includes/admin/class-log-page.php:236
 #: includes/admin/class-settings-page.php:182
 msgid "Email log"
 msgstr ""
 
-#: includes/admin/class-admin.php:79
-#: includes/admin/class-integrations-page.php:40
+#: includes/admin/class-admin.php:80
+#: includes/admin/class-integrations-page.php:42
 msgid "Integrations"
 msgstr ""
 
-#: includes/admin/class-admin.php:156
+#: includes/admin/class-admin.php:157
 msgid "Emailit isn't sending your email yet."
 msgstr ""
 
-#: includes/admin/class-admin.php:156
+#: includes/admin/class-admin.php:157
 msgid "Add your API key"
 msgstr ""
 
 #. translators: %s: plugin names.
-#: includes/admin/class-admin.php:164
+#: includes/admin/class-admin.php:165
 #, php-format
 msgid "%s also changes how WordPress sends email. Deactivate it so all email goes through Emailit."
 msgstr ""
 
 #. translators: 1: number of emails, 2: time until the limit resets.
-#: includes/admin/class-admin.php:174
+#: includes/admin/class-admin.php:175
 #, php-format
 msgid "Your workspace reached its daily sending limit. %1$s queued emails will be sent in about %2$s, after the limit resets at 00:00 UTC."
 msgstr ""
 
-#: includes/admin/class-admin.php:180
+#: includes/admin/class-admin.php:181
 msgid "Emailit rejected the API key, so emails are being queued."
 msgstr ""
 
-#: includes/admin/class-admin.php:180
+#: includes/admin/class-admin.php:181
 msgid "Check the key"
 msgstr ""
 
-#: includes/admin/class-admin.php:182
+#: includes/admin/class-admin.php:183
 msgid "Your Emailit workspace is out of credits, so emails are being queued."
 msgstr ""
 
-#: includes/admin/class-admin.php:182
+#: includes/admin/class-admin.php:183
 msgid "Add credits or upgrade"
 msgstr ""
 
 #. translators: 1: number of emails, 2: link.
-#: includes/admin/class-admin.php:191
+#: includes/admin/class-admin.php:192
 #, php-format
 msgid "%1$s email could not be delivered. %2$s"
 msgid_plural "%1$s emails could not be delivered. %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-admin.php:193
+#: includes/admin/class-admin.php:194
 msgid "See why"
 msgstr ""
 
-#: includes/admin/class-admin.php:213
+#: includes/admin/class-admin.php:214
 msgid "Emailit:"
 msgstr ""
 
-#: includes/admin/class-admin.php:252
+#: includes/admin/class-admin.php:253
 msgid "Details"
 msgstr ""
 
-#: includes/admin/class-admin.php:264
+#: includes/admin/class-admin.php:265
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/admin/class-admin.php:290
+#: includes/admin/class-admin.php:291
 msgid "Enter a valid email address."
 msgstr ""
 
-#: includes/admin/class-admin.php:294
+#: includes/admin/class-admin.php:295
 msgid "Save your API key first."
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/admin/class-admin.php:308
+#: includes/admin/class-admin.php:309
 #, php-format
 msgid "Emailit test from %s"
 msgstr ""
 
-#: includes/admin/class-admin.php:309
+#: includes/admin/class-admin.php:310
 msgid "This test email was sent by the Emailit plugin. WordPress can now send email through Emailit."
 msgstr ""
 
 #. translators: %s: recipient.
-#: includes/admin/class-admin.php:320
+#: includes/admin/class-admin.php:321
 #, php-format
 msgid "Test email sent to %s."
 msgstr ""
 
 #. translators: 1: recipient, 2: Emailit email ID.
-#: includes/admin/class-admin.php:323
+#: includes/admin/class-admin.php:324
 #, php-format
 msgid "Test email sent to %1$s. Emailit ID: %2$s"
 msgstr ""
 
 #. translators: %s: error.
-#: includes/admin/class-admin.php:326
+#: includes/admin/class-admin.php:327
 #, php-format
 msgid "The test email was queued and will be retried: %s"
 msgstr ""
 
-#: includes/admin/class-admin.php:328
+#: includes/admin/class-admin.php:329
 msgid "The test email wasn't sent:"
 msgstr ""
 
-#: includes/admin/class-admin.php:341
+#: includes/admin/class-admin.php:342
 msgid "Check that the API key is complete and still exists in Emailit."
 msgstr ""
 
-#: includes/admin/class-admin.php:344
+#: includes/admin/class-admin.php:345
 msgid "This API key can't send email. Use a Sending Only or Full Access key."
 msgstr ""
 
-#: includes/admin/class-admin.php:347
+#: includes/admin/class-admin.php:348
 msgid "Set a From email on a domain you verified in Emailit."
 msgstr ""
 
-#: includes/admin/class-admin.php:350
+#: includes/admin/class-admin.php:351
 msgid "Your workspace doesn't have production access yet, so you can only send to workspace members."
 msgstr ""
 
-#: includes/admin/class-admin.php:353
+#: includes/admin/class-admin.php:354
 msgid "Add credits or upgrade your Emailit plan."
 msgstr ""
 
 #. translators: %s: number of emails.
-#: includes/admin/class-admin.php:375
+#: includes/admin/class-admin.php:376
 #, php-format
 msgid "Queue processed. %s emails are still waiting."
 msgstr ""
 
 #. translators: %s: number of emails.
-#: includes/admin/class-admin.php:381
-#: includes/admin/class-admin.php:387
+#: includes/admin/class-admin.php:382
+#: includes/admin/class-admin.php:388
 #, php-format
 msgid "%s email sent again."
 msgid_plural "%s emails sent again."
@@ -195,409 +197,545 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of emails.
-#: includes/admin/class-admin.php:392
+#: includes/admin/class-admin.php:393
 #, php-format
 msgid "%s email deleted."
 msgid_plural "%s emails deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-admin.php:396
+#: includes/admin/class-admin.php:397
 msgid "Failed emails deleted."
 msgstr ""
 
-#: includes/admin/class-admin.php:418
+#: includes/admin/class-admin.php:419
 msgid "Email deleted."
 msgstr ""
 
-#: includes/admin/class-admin.php:424
+#: includes/admin/class-admin.php:425
 msgid "You are not allowed to send this email again."
 msgstr ""
 
-#: includes/admin/class-admin.php:427
+#: includes/admin/class-admin.php:428
 msgid "This email's content wasn't saved, so it can't be sent again."
 msgstr ""
 
-#: includes/admin/class-admin.php:448
+#: includes/admin/class-admin.php:449
 msgid "The email was sent again, without its attachments, which aren't kept in the log."
 msgstr ""
 
-#: includes/admin/class-admin.php:448
+#: includes/admin/class-admin.php:449
 msgid "The email was sent again."
 msgstr ""
 
-#: includes/admin/class-admin.php:450
+#: includes/admin/class-admin.php:451
 msgid "The email wasn't sent:"
 msgstr ""
 
-#: includes/admin/class-admin.php:469
+#: includes/admin/class-admin.php:470
 msgid "Checked your Emailit account again."
 msgstr ""
 
-#: includes/admin/class-admin.php:537
+#: includes/admin/class-admin.php:544
 msgid "Integrations saved."
 msgstr ""
 
-#: includes/admin/class-admin.php:555
+#: includes/admin/class-admin.php:562
 msgid "Delivery tracking is on. The email log now shows delivered, bounced, opened and clicked."
 msgstr ""
 
-#: includes/admin/class-admin.php:560
+#: includes/admin/class-admin.php:567
 msgid "Paste the webhook's signing secret. It starts with whsec_."
 msgstr ""
 
-#: includes/admin/class-admin.php:563
+#: includes/admin/class-admin.php:570
 msgid "Signing secret saved."
 msgstr ""
 
-#: includes/admin/class-admin.php:567
+#: includes/admin/class-admin.php:574
 msgid "Delivery tracking is off."
 msgstr ""
 
-#: includes/admin/class-admin.php:585
+#: includes/admin/class-admin.php:594
+msgid "Coupon linked. Its codes are being created in WooCommerce in the background."
+msgstr ""
+
+#: includes/admin/class-admin.php:599
+msgid "Coupon synced."
+msgstr ""
+
+#: includes/admin/class-admin.php:602
+msgid "Coupon unlinked. The WooCommerce coupons already created stay."
+msgstr ""
+
+#: includes/admin/class-admin.php:621
 msgid "Your products are being sent to Emailit in the background."
 msgstr ""
 
-#: includes/admin/class-admin.php:590
+#: includes/admin/class-admin.php:626
 msgid "Your order history is being imported in the background."
 msgstr ""
 
 #. translators: %s: number of users.
-#: includes/admin/class-admin.php:601
+#: includes/admin/class-admin.php:637
 #, php-format
 msgid "%s users are being added to Emailit in the background."
 msgstr ""
 
-#: includes/admin/class-admin.php:611
+#: includes/admin/class-admin.php:647
 msgid "Tracking key created."
 msgstr ""
 
-#: includes/admin/class-admin.php:616
+#: includes/admin/class-admin.php:652
 msgid "Failed sync jobs cleared."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:42
+#: includes/admin/class-integrations-page.php:44
 msgid "Add your API key on the Settings screen first."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:44
+#: includes/admin/class-integrations-page.php:46
 msgid "Your API key is Sending Only. Contacts, audiences, WooCommerce sync and automatic delivery tracking need a Full Access key. Emails send either way."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:58
+#: includes/admin/class-integrations-page.php:60
 msgid "Save integrations"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:102
+#: includes/admin/class-integrations-page.php:109
 #: includes/admin/class-settings-page.php:326
 msgid "Delivery tracking"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:103
+#: includes/admin/class-integrations-page.php:110
 msgid "Emailit tells this site when an email is delivered, bounces, is marked as spam, opened or clicked, and the email log shows it. Developers can react to every event with the emailit_webhook_event action."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:105
+#: includes/admin/class-integrations-page.php:112
 #: includes/admin/class-settings-page.php:327
 msgid "On"
 msgstr ""
 
 #. translators: %s: time since the last event.
-#: includes/admin/class-integrations-page.php:110
+#: includes/admin/class-integrations-page.php:117
 #, php-format
 msgid "Last event %s ago"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:119
+#: includes/admin/class-integrations-page.php:126
 msgid "Turn off"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:127
+#: includes/admin/class-integrations-page.php:134
 #: includes/admin/class-settings-page.php:215
 msgid "Turn on delivery tracking"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:129
+#: includes/admin/class-integrations-page.php:136
 msgid "Creates a webhook in your Emailit workspace that only receives this site's emails."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:132
+#: includes/admin/class-integrations-page.php:139
 msgid "Set up the webhook yourself"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:134
+#: includes/admin/class-integrations-page.php:141
 msgid "In Emailit, go to Email API > Webhooks and add a webhook with this URL:"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:136
+#: includes/admin/class-integrations-page.php:143
 msgid "Choose these events:"
 msgstr ""
 
 #. translators: %s: site ID.
-#: includes/admin/class-integrations-page.php:139
+#: includes/admin/class-integrations-page.php:146
 #, php-format
 msgid "To receive only this site's emails, add the filter meta.wp_site equals %s."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:142
+#. translators: %s: audience ID.
+#: includes/admin/class-integrations-page.php:151
+#, php-format
+msgid "For consent sync, match any of these rules instead: meta.wp_site equals the address above, audience.id equals %s, previous.unsubscribed is set."
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:158
 msgid "Paste its signing secret here:"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:149
+#: includes/admin/class-integrations-page.php:165
 msgid "Save secret"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:172
+#: includes/admin/class-integrations-page.php:188
 msgid "WooCommerce"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:173
+#: includes/admin/class-integrations-page.php:189
 msgid "Every WooCommerce email is tagged with its type and order (metadata wc_email and wc_order_id), so you can find them in Emailit. Connect the shop to also use orders, products and carts in Emailit campaigns and automations."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:176
+#: includes/admin/class-integrations-page.php:192
 msgid "Emailit Commerce (orders, products, carts and revenue) is included with the Pro and Business plans. Until then, buyers are saved as contacts tagged \"customer\", and orders are sent as c:order_placed and c:order_completed events you can use in automations."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:184
+#: includes/admin/class-integrations-page.php:200
 msgid "Connect the shop"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:186
+#: includes/admin/class-integrations-page.php:202
 msgid "Send this shop's data to Emailit"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:187
+#: includes/admin/class-integrations-page.php:203
 msgid "Orders, for purchase history and revenue per campaign and automation"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:188
+#: includes/admin/class-integrations-page.php:204
 msgid "Products, for product blocks and recommendations in emails"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:189
+#: includes/admin/class-integrations-page.php:205
 msgid "Carts of signed-in customers and of visitors who entered their email at checkout, for abandoned cart automations"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:190
+#: includes/admin/class-integrations-page.php:206
 msgid "Abandoned cart emails link back to a page that refills the cart."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:194
+#: includes/admin/class-integrations-page.php:210
 msgid "Newsletter checkbox"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:196
+#: includes/admin/class-integrations-page.php:212
 msgid "Add a newsletter checkbox to the checkout (unticked by default)"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:197
-#: includes/integrations/class-woocommerce.php:64
+#: includes/admin/class-integrations-page.php:213
+#: includes/integrations/class-woocommerce.php:68
 msgid "Send me news and offers by email"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:197
+#: includes/admin/class-integrations-page.php:213
 msgid "Checkbox label"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:198
+#: includes/admin/class-integrations-page.php:214
 msgid "— Choose the audience to subscribe them to —"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:199
+#: includes/admin/class-integrations-page.php:215
 msgid "Buyers who tick it are subscribed to this audience. Works with the classic and the block checkout."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:203
+#: includes/admin/class-integrations-page.php:219
+msgid "Email consent"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:221
+msgid "Keep customers' newsletter consent in sync with the audience above"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:222
+msgid "Let customers subscribe and unsubscribe under My Account > Account details"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:223
+msgid "Unsubscribes and resubscribes in Emailit, from the audience or from all email, are saved on the customer's account: the Users screen and the order show them, and the checkout doesn't ask subscribed customers again. Changes under My Account update Emailit. Needs delivery tracking, which carries the changes to this site."
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:225
+msgid "Turn on delivery tracking above so changes in Emailit reach WooCommerce."
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:230
+msgid "Back in stock"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:232
+msgid "Show a \"Notify me\" form on sold-out products and variations"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:233
+msgid "Add the newsletter checkbox to the form"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:234
+msgid "When the product is back in stock, everyone who asked starts your \"Product back in stock\" automation in Emailit once. Create it from the template in Emailit under Automations. Needs Emailit Commerce."
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:238
 msgid "Tracking script"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:205
+#: includes/admin/class-integrations-page.php:240
 msgid "Load the Emailit tracking script from js.emailit.com to record product views and recognize visitors who arrive from your emails"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:206
+#: includes/admin/class-integrations-page.php:241
 msgid "Identify signed-in customers by their email address"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:208
+#: includes/admin/class-integrations-page.php:243
 msgid "Tracking key"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:209
+#: includes/admin/class-integrations-page.php:244
 msgid "Create a tracking key"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:211
+#: includes/admin/class-integrations-page.php:246
 msgid "Off by default. If you turn it on, mention Emailit in your privacy policy and cookie notice."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:215
+#: includes/admin/class-integrations-page.php:250
 msgid "Existing data"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:218
+#: includes/admin/class-integrations-page.php:253
 msgid "Send all products"
 msgstr ""
 
 #. translators: %s: number of products.
-#: includes/admin/class-integrations-page.php:223
+#: includes/admin/class-integrations-page.php:258
 #, php-format
 msgid "%s products sent."
 msgstr ""
 
 #. translators: %s: number of products.
-#: includes/admin/class-integrations-page.php:223
+#: includes/admin/class-integrations-page.php:258
 #, php-format
 msgid "%s products sent so far…"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:229
+#: includes/admin/class-integrations-page.php:264
 msgid "Import order history"
 msgstr ""
 
 #. translators: %s: number of orders.
-#: includes/admin/class-integrations-page.php:234
+#: includes/admin/class-integrations-page.php:269
 #, php-format
 msgid "%s orders imported."
 msgstr ""
 
 #. translators: %s: number of orders.
-#: includes/admin/class-integrations-page.php:234
+#: includes/admin/class-integrations-page.php:269
 #, php-format
 msgid "%s orders imported so far…"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:239
+#: includes/admin/class-integrations-page.php:274
 msgid "Imports the last two years. Imported orders fill purchase history and recommendations, but don't start automations or count as campaign revenue. Needs Emailit Commerce."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:282
-msgid "Forms"
-msgstr ""
-
-#: includes/admin/class-integrations-page.php:283
-msgid "Save people who fill in your forms as Emailit contacts, subscribe them to an audience, and start automations with the c:form_submitted event. Supports Contact Form 7, WPForms, Gravity Forms, Elementor Pro, Ninja Forms, Fluent Forms, Formidable Forms and Forminator."
-msgstr ""
-
-#: includes/admin/class-integrations-page.php:285
-msgid "None of the supported form plugins is active."
+#: includes/admin/class-integrations-page.php:294
+msgid "Coupons"
 msgstr ""
 
 #: includes/admin/class-integrations-page.php:295
-msgid "Elementor forms appear here after their first submission."
+msgid "Link a coupon from Emailit (the one you show in emails with {{coupon \"key\"}}) to a WooCommerce coupon that works as its template: discount, products, categories and spending limits. Every code Emailit hands out then exists in WooCommerce as a single-use coupon, and when the pool runs low the plugin generates more."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:296
-msgid "No forms yet."
+#: includes/admin/class-integrations-page.php:298
+#: includes/admin/class-integrations-page.php:346
+msgid "Emailit coupon"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:305
-msgid "Form"
+#: includes/admin/class-integrations-page.php:298
+msgid "Template"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:306
-#: includes/admin/class-integrations-page.php:321
-msgid "Connect"
+#: includes/admin/class-integrations-page.php:298
+msgid "Codes in WooCommerce"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:307
-msgid "Subscribe to audience"
+#: includes/admin/class-integrations-page.php:298
+msgid "Last sync"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:308
-#: includes/admin/class-integrations-page.php:408
-msgid "When"
-msgstr ""
-
+#. translators: %s: number of codes.
 #: includes/admin/class-integrations-page.php:309
-#: includes/admin/class-integrations-page.php:329
-#: includes/admin/class-integrations-page.php:376
-msgid "Tags"
+#, php-format
+msgid "keeps %s ready"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:310
-msgid "Event"
+#. translators: %s: time.
+#: includes/admin/class-integrations-page.php:314
+#, php-format
+msgid "%s ago"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:322
-#: includes/admin/class-integrations-page.php:371
-msgid "— Contact only —"
+#. translators: %s: time.
+#: includes/admin/class-integrations-page.php:314
+msgid "Waiting"
 msgstr ""
 
 #: includes/admin/class-integrations-page.php:324
-msgid "When to subscribe"
+msgid "Sync now"
 msgstr ""
 
 #: includes/admin/class-integrations-page.php:325
-msgid "If they tick a newsletter box"
+msgid "Unlink"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:326
-msgid "Always (sign-up form)"
+#: includes/admin/class-integrations-page.php:334
+msgid "Emailit coupons couldn't be read. Coupons need Emailit Commerce and a Full Access key."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:330
-msgid "Send c:form_submitted"
+#: includes/admin/class-integrations-page.php:336
+msgid "No coupons in Emailit yet. Create one under Email Marketing > Commerce > Coupons."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:337
-msgid "The plugin finds the email address, first and last name, and newsletter or consent checkboxes by their field type and label."
+#: includes/admin/class-integrations-page.php:338
+msgid "Every Emailit coupon is linked. Unlinking keeps the coupons already created, so codes in sent emails keep working."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:353
-msgid "WordPress users"
+#: includes/admin/class-integrations-page.php:340
+msgid "Create a WooCommerce coupon to use as the template first (Marketing > Coupons)."
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:351
+msgid "WooCommerce template coupon"
 msgstr ""
 
 #: includes/admin/class-integrations-page.php:356
+msgid "Keep ready"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:357
+msgid "Link coupon"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:359
+msgid "Codes get the Emailit coupon's expiry date, or the template's when the coupon has none. Unlinking keeps the coupons already created, so codes in sent emails keep working."
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:399
+msgid "Forms"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:400
+msgid "Save people who fill in your forms as Emailit contacts, subscribe them to an audience, and start automations with the c:form_submitted event. Supports Contact Form 7, WPForms, Gravity Forms, Elementor Pro, Ninja Forms, Fluent Forms, Formidable Forms and Forminator."
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:402
+msgid "None of the supported form plugins is active."
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:412
+msgid "Elementor forms appear here after their first submission."
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:413
+msgid "No forms yet."
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:422
+msgid "Form"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:423
+#: includes/admin/class-integrations-page.php:438
+msgid "Connect"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:424
+msgid "Subscribe to audience"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:425
+#: includes/admin/class-integrations-page.php:525
+msgid "When"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:426
+#: includes/admin/class-integrations-page.php:446
+#: includes/admin/class-integrations-page.php:493
+msgid "Tags"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:427
+msgid "Event"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:439
+#: includes/admin/class-integrations-page.php:488
+msgid "— Contact only —"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:441
+msgid "When to subscribe"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:442
+msgid "If they tick a newsletter box"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:443
+msgid "Always (sign-up form)"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:447
+msgid "Send c:form_submitted"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:454
+msgid "The plugin finds the email address, first and last name, and newsletter or consent checkboxes by their field type and label."
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:470
+msgid "WordPress users"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:473
 msgid "Sync users"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:358
+#: includes/admin/class-integrations-page.php:475
 msgid "Add new users as Emailit contacts and keep their name and email up to date"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:360
+#: includes/admin/class-integrations-page.php:477
 msgid "Roles"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:365
+#: includes/admin/class-integrations-page.php:482
 msgid "Only these roles; none ticked means every role. Contacts are tagged with role-<name>."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:369
+#: includes/admin/class-integrations-page.php:486
 msgid "Audience"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:372
+#: includes/admin/class-integrations-page.php:489
 msgid "Subscribe new users to this audience. Only choose one if your sign-up form asks for consent."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:380
+#: includes/admin/class-integrations-page.php:497
 msgid "Existing users"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:382
+#: includes/admin/class-integrations-page.php:499
 msgid "Add existing users as contacts"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:383
+#: includes/admin/class-integrations-page.php:500
 msgid "They're added as contacts, not subscribed to the audience."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:406
+#: includes/admin/class-integrations-page.php:523
 msgid "Sync problems"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:408
+#: includes/admin/class-integrations-page.php:525
 msgid "What"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:408
+#: includes/admin/class-integrations-page.php:525
 msgid "Error"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:419
+#: includes/admin/class-integrations-page.php:536
 msgid "Clear"
 msgstr ""
 
@@ -1311,21 +1449,118 @@ msgstr ""
 msgid "Must-use plugin: %s"
 msgstr ""
 
-#: includes/class-webhooks.php:116
+#: includes/class-webhooks.php:176
 msgid "Emailit can only send webhooks to an https:// address. This site doesn't use HTTPS."
 msgstr ""
 
-#: includes/class-webhooks.php:121
+#: includes/class-webhooks.php:181
 msgid "Emailit can't reach a local site. Set up delivery tracking on a site that's online."
 msgstr ""
 
 #. translators: %s: site address.
-#: includes/class-webhooks.php:130
-#: includes/integrations/class-woocommerce.php:972
+#: includes/class-webhooks.php:190
+#: includes/integrations/class-woocommerce.php:1007
 #, php-format
 msgid "WordPress: %s"
 msgstr ""
 
-#: includes/class-webhooks.php:147
+#: includes/class-webhooks.php:198
 msgid "Your API key can't create webhooks. Use a Full Access key, or add the webhook in Emailit yourself and paste its signing secret."
+msgstr ""
+
+#: includes/integrations/class-woocommerce-back-in-stock.php:107
+msgid "This option is sold out"
+msgstr ""
+
+#: includes/integrations/class-woocommerce-back-in-stock.php:107
+msgid "This product is sold out"
+msgstr ""
+
+#: includes/integrations/class-woocommerce-back-in-stock.php:111
+msgid "Leave your email and we'll let you know when it's back."
+msgstr ""
+
+#: includes/integrations/class-woocommerce-back-in-stock.php:115
+msgid "Leave this empty"
+msgstr ""
+
+#: includes/integrations/class-woocommerce-back-in-stock.php:117
+msgid "Email address"
+msgstr ""
+
+#: includes/integrations/class-woocommerce-back-in-stock.php:118
+msgid "Your email address"
+msgstr ""
+
+#: includes/integrations/class-woocommerce-back-in-stock.php:119
+msgid "Notify me"
+msgstr ""
+
+#: includes/integrations/class-woocommerce-back-in-stock.php:127
+#: includes/integrations/class-woocommerce-back-in-stock.php:155
+msgid "Thanks! We'll email you when it's back in stock."
+msgstr ""
+
+#: includes/integrations/class-woocommerce-back-in-stock.php:129
+#: includes/integrations/class-woocommerce-back-in-stock.php:156
+msgid "That didn't work. Check your email address and try again."
+msgstr ""
+
+#. translators: %s: number of shoppers.
+#: includes/integrations/class-woocommerce-back-in-stock.php:390
+#, php-format
+msgid "Emailit: %s shopper asked to be told when this is back in stock."
+msgid_plural "Emailit: %s shoppers asked to be told when this is back in stock."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/integrations/class-woocommerce-consent.php:221
+msgid "Email preferences"
+msgstr ""
+
+#: includes/integrations/class-woocommerce-consent.php:302
+#: includes/integrations/class-woocommerce-consent.php:352
+msgid "Newsletter"
+msgstr ""
+
+#: includes/integrations/class-woocommerce-consent.php:329
+msgid "Subscribed"
+msgstr ""
+
+#: includes/integrations/class-woocommerce-consent.php:332
+msgid "Unsubscribed"
+msgstr ""
+
+#. translators: %s: date.
+#: includes/integrations/class-woocommerce-consent.php:359
+#, php-format
+msgid "since %s"
+msgstr ""
+
+#: includes/integrations/class-woocommerce-consent.php:363
+msgid "Kept in sync with the shop's audience in Emailit. Customers change it at checkout, under My Account, or with the unsubscribe link in any email."
+msgstr ""
+
+#: includes/integrations/class-woocommerce-consent.php:382
+msgid "Ticked the newsletter box at checkout."
+msgstr ""
+
+#. translators: %s: Subscribed or Unsubscribed.
+#: includes/integrations/class-woocommerce-consent.php:387
+#, php-format
+msgid "Newsletter now: %s"
+msgstr ""
+
+#: includes/integrations/class-woocommerce-coupons.php:136
+msgid "Choose a WooCommerce coupon as the template."
+msgstr ""
+
+#: includes/integrations/class-woocommerce-coupons.php:217
+msgid "The template coupon was deleted in WooCommerce."
+msgstr ""
+
+#. translators: %s: Emailit coupon name.
+#: includes/integrations/class-woocommerce-coupons.php:331
+#, php-format
+msgid "Emailit coupon: %s"
 msgstr ""

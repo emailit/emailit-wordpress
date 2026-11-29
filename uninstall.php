@@ -43,7 +43,14 @@ function emailit_uninstall_site() {
 	foreach ( array( 'emailit_settings', 'emailit_throttle', 'emailit_db_version', 'emailit_queue_lock', 'emailit_account', 'emailit_webhook', 'emailit_integrations', 'emailit_commerce', 'emailit_seen_forms', 'emailit_wc_products', 'emailit_wc_import', 'emailit_activated' ) as $option ) {
 		delete_option( $option );
 	}
+	delete_option( 'emailit_wc_coupons' );
 	delete_transient( 'emailit_audiences' );
+	delete_transient( 'emailit_coupons' );
+	wp_clear_scheduled_hook( 'emailit_wc_coupons_sync' );
+	// Consent and back-in-stock counts the plugin kept. WooCommerce coupons it created stay, so sent codes keep working.
+	delete_metadata( 'user', 0, 'emailit_marketing', '', true );
+	delete_metadata( 'user', 0, 'emailit_marketing_at', '', true );
+	delete_metadata( 'post', 0, '_emailit_bis_waiting', '', true );
 	delete_transient( 'emailit_webhook_seen' );
 	wp_clear_scheduled_hook( 'emailit_process_queue' );
 	wp_clear_scheduled_hook( 'emailit_cleanup' );

@@ -14,6 +14,8 @@ use Emailit\WordPress\Webhooks;
 use Emailit\WordPress\Integrations\Integrations;
 use Emailit\WordPress\Integrations\Users;
 use Emailit\WordPress\Integrations\WooCommerce;
+use Emailit\WordPress\Integrations\WooCommerce_Consent;
+use Emailit\WordPress\Integrations\WooCommerce_Coupons;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -58,7 +60,12 @@ final class Integrations_Page {
 				submit_button( __( 'Save integrations', 'emailit' ) );
 				?>
 			</form>
-			<?php self::failed_jobs(); ?>
+			<?php
+			if ( WooCommerce::is_available() && $full ) {
+				self::coupons();
+			}
+			self::failed_jobs();
+			?>
 		</div>
 		<?php
 	}
@@ -137,6 +144,15 @@ final class Integrations_Page {
 							<?php
 							/* translators: %s: site ID. */
 							echo esc_html( sprintf( __( 'To receive only this site\'s emails, add the filter meta.wp_site equals %s.', 'emailit' ), Settings::site_id() ) );
+							if ( WooCommerce_Consent::enabled() ) {
+								echo ' ' . esc_html(
+									sprintf(
+										/* translators: %s: audience ID. */
+										__( 'For consent sync, match any of these rules instead: meta.wp_site equals the address above, audience.id equals %s, previous.unsubscribed is set.', 'emailit' ),
+										WooCommerce_Consent::audience()
+									)
+								);
+							}
 							?>
 						</li>
 						<li><?php esc_html_e( 'Paste its signing secret here:', 'emailit' ); ?></li>
@@ -200,6 +216,25 @@ final class Integrations_Page {
 					</td>
 				</tr>
 				<tr>
+					<th scope="row"><?php esc_html_e( 'Email consent', 'emailit' ); ?></th>
+					<td>
+						<label class="emailit-block"><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[consent]" value="1" <?php checked( $s['consent'] ); ?> /> <?php esc_html_e( 'Keep customers\' newsletter consent in sync with the audience above', 'emailit' ); ?></label>
+						<label class="emailit-block"><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[account_optin]" value="1" <?php checked( $s['account_optin'] ); ?> /> <?php esc_html_e( 'Let customers subscribe and unsubscribe under My Account > Account details', 'emailit' ); ?></label>
+						<p class="description"><?php esc_html_e( 'Unsubscribes and resubscribes in Emailit, from the audience or from all email, are saved on the customer\'s account: the Users screen and the order show them, and the checkout doesn\'t ask subscribed customers again. Changes under My Account update Emailit. Needs delivery tracking, which carries the changes to this site.', 'emailit' ); ?></p>
+						<?php if ( ! empty( $s['consent'] ) && ! Webhooks::is_enabled() ) : ?>
+							<p class="description emailit-error"><?php esc_html_e( 'Turn on delivery tracking above so changes in Emailit reach WooCommerce.', 'emailit' ); ?></p>
+						<?php endif; ?>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Back in stock', 'emailit' ); ?></th>
+					<td>
+						<label class="emailit-block"><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[back_in_stock]" value="1" <?php checked( $s['back_in_stock'] ); ?> /> <?php esc_html_e( 'Show a "Notify me" form on sold-out products and variations', 'emailit' ); ?></label>
+						<label class="emailit-block"><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[bis_optin]" value="1" <?php checked( $s['bis_optin'] ); ?> /> <?php esc_html_e( 'Add the newsletter checkbox to the form', 'emailit' ); ?></label>
+						<p class="description"><?php esc_html_e( 'When the product is back in stock, everyone who asked starts your "Product back in stock" automation in Emailit once. Create it from the template in Emailit under Automations. Needs Emailit Commerce.', 'emailit' ); ?></p>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><?php esc_html_e( 'Tracking script', 'emailit' ); ?></th>
 					<td>
 						<label class="emailit-block"><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[tracking]" value="1" <?php checked( $s['tracking'] ); ?> /> <?php esc_html_e( 'Load the Emailit tracking script from js.emailit.com to record product views and recognize visitors who arrive from your emails', 'emailit' ); ?></label>
@@ -243,6 +278,88 @@ final class Integrations_Page {
 		</div>
 		<?php
 		add_action( 'admin_footer', array( __CLASS__, 'sync_forms' ) );
+	}
+
+	/**
+	 * Coupons card: Emailit coupons linked to WooCommerce coupons.
+	 *
+	 * @return void
+	 */
+	private static function coupons() {
+		$links     = WooCommerce_Coupons::links();
+		$remote    = WooCommerce_Coupons::remote_coupons();
+		$templates = WooCommerce_Coupons::templates();
+		?>
+		<div class="emailit-card">
+			<h2><?php esc_html_e( 'Coupons', 'emailit' ); ?></h2>
+			<p><?php esc_html_e( 'Link a coupon from Emailit (the one you show in emails with {{coupon "key"}}) to a WooCommerce coupon that works as its template: discount, products, categories and spending limits. Every code Emailit hands out then exists in WooCommerce as a single-use coupon, and when the pool runs low the plugin generates more.', 'emailit' ); ?></p>
+			<?php if ( $links ) : ?>
+				<table class="widefat striped">
+					<thead><tr><th><?php esc_html_e( 'Emailit coupon', 'emailit' ); ?></th><th><?php esc_html_e( 'Template', 'emailit' ); ?></th><th><?php esc_html_e( 'Codes in WooCommerce', 'emailit' ); ?></th><th><?php esc_html_e( 'Last sync', 'emailit' ); ?></th><th></th></tr></thead>
+					<tbody>
+						<?php foreach ( $links as $link ) : ?>
+							<tr>
+								<td><strong><?php echo esc_html( (string) $link['name'] ); ?></strong><br /><code><?php echo esc_html( '{{coupon "' . $link['key'] . '"}}' ); ?></code></td>
+								<td><?php echo esc_html( get_the_title( (int) $link['template'] ) ); ?></td>
+								<td>
+									<?php
+									echo esc_html( number_format_i18n( WooCommerce_Coupons::count_created( (string) $link['coupon_id'] ) ) );
+									if ( 'unique' === $link['kind'] && (int) $link['min_ready'] > 0 ) {
+										/* translators: %s: number of codes. */
+										echo '<br /><span class="description">' . esc_html( sprintf( __( 'keeps %s ready', 'emailit' ), number_format_i18n( (int) $link['min_ready'] ) ) ) . '</span>';
+									}
+									?>
+								</td>
+								<td>
+									<?php echo esc_html( $link['synced_at'] ? sprintf( /* translators: %s: time. */ __( '%s ago', 'emailit' ), human_time_diff( (int) $link['synced_at'] ) ) : __( 'Waiting', 'emailit' ) ); ?>
+									<?php if ( '' !== (string) $link['error'] ) : ?>
+										<br /><span class="emailit-error"><?php echo esc_html( (string) $link['error'] ); ?></span>
+									<?php endif; ?>
+								</td>
+								<td class="emailit-nowrap">
+									<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+										<input type="hidden" name="action" value="emailit_coupons" />
+										<input type="hidden" name="coupon_id" value="<?php echo esc_attr( (string) $link['coupon_id'] ); ?>" />
+										<?php wp_nonce_field( 'emailit_coupons' ); ?>
+										<button type="submit" name="do" value="sync" class="button-link"><?php esc_html_e( 'Sync now', 'emailit' ); ?></button>
+										<button type="submit" name="do" value="unlink" class="button-link button-link-delete"><?php esc_html_e( 'Unlink', 'emailit' ); ?></button>
+									</form>
+								</td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+			<?php endif; ?>
+			<?php if ( null === $remote ) : ?>
+				<p class="description"><?php esc_html_e( 'Emailit coupons couldn\'t be read. Coupons need Emailit Commerce and a Full Access key.', 'emailit' ); ?></p>
+			<?php elseif ( ! $remote ) : ?>
+				<p class="description"><?php esc_html_e( 'No coupons in Emailit yet. Create one under Email Marketing > Commerce > Coupons.', 'emailit' ); ?></p>
+			<?php elseif ( ! array_diff_key( $remote, $links ) ) : ?>
+				<p class="description"><?php esc_html_e( 'Every Emailit coupon is linked. Unlinking keeps the coupons already created, so codes in sent emails keep working.', 'emailit' ); ?></p>
+			<?php elseif ( ! $templates ) : ?>
+				<p class="description"><?php esc_html_e( 'Create a WooCommerce coupon to use as the template first (Marketing > Coupons).', 'emailit' ); ?></p>
+			<?php else : ?>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="emailit-row">
+					<input type="hidden" name="action" value="emailit_coupons" />
+					<input type="hidden" name="do" value="link" />
+					<?php wp_nonce_field( 'emailit_coupons' ); ?>
+					<select name="coupon_id" aria-label="<?php esc_attr_e( 'Emailit coupon', 'emailit' ); ?>">
+						<?php foreach ( array_diff_key( $remote, $links ) as $id => $coupon ) : ?>
+							<option value="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $coupon['name'] . ' (' . $coupon['key'] . ')' ); ?></option>
+						<?php endforeach; ?>
+					</select>
+					<select name="template_id" aria-label="<?php esc_attr_e( 'WooCommerce template coupon', 'emailit' ); ?>">
+						<?php foreach ( $templates as $id => $code ) : ?>
+							<option value="<?php echo esc_attr( (string) $id ); ?>"><?php echo esc_html( $code ); ?></option>
+						<?php endforeach; ?>
+					</select>
+					<label><?php esc_html_e( 'Keep ready', 'emailit' ); ?> <input type="number" name="min_ready" value="100" min="0" max="5000" class="small-text" /></label>
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Link coupon', 'emailit' ); ?></button>
+				</form>
+				<p class="description"><?php esc_html_e( 'Codes get the Emailit coupon\'s expiry date, or the template\'s when the coupon has none. Unlinking keeps the coupons already created, so codes in sent emails keep working.', 'emailit' ); ?></p>
+			<?php endif; ?>
+		</div>
+		<?php
 	}
 
 	/**

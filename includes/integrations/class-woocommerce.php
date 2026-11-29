@@ -40,16 +40,20 @@ final class WooCommerce {
 		return wp_parse_args(
 			Integrations::settings( 'woocommerce' ),
 			array(
-				'enabled'      => false,
-				'orders'       => true,
-				'products'     => true,
-				'carts'        => true,
-				'optin'        => false,
-				'optin_label'  => '',
-				'audience'     => '',
-				'tracking'     => false,
-				'tracking_key' => '',
-				'identify'     => false,
+				'enabled'       => false,
+				'orders'        => true,
+				'products'      => true,
+				'carts'         => true,
+				'optin'         => false,
+				'optin_label'   => '',
+				'audience'      => '',
+				'tracking'      => false,
+				'tracking_key'  => '',
+				'identify'      => false,
+				'back_in_stock' => false,
+				'bis_optin'     => true,
+				'consent'       => true,
+				'account_optin' => true,
 			)
 		);
 	}
@@ -84,6 +88,9 @@ final class WooCommerce {
 		Jobs::register( 'wc_cart', array( __CLASS__, 'job_cart' ) );
 		Jobs::register( 'wc_products_sync', array( __CLASS__, 'job_products_sync' ) );
 		Jobs::register( 'wc_orders_import', array( __CLASS__, 'job_orders_import' ) );
+		WooCommerce_Back_In_Stock::boot();
+		WooCommerce_Coupons::boot();
+		WooCommerce_Consent::boot();
 		add_action( 'woocommerce_init', array( __CLASS__, 'init' ) );
 	}
 
@@ -145,6 +152,9 @@ final class WooCommerce {
 		if ( ! empty( $s['tracking'] ) && '' !== (string) $s['tracking_key'] ) {
 			add_action( 'wp_enqueue_scripts', array( __CLASS__, 'tracking_script' ) );
 		}
+
+		WooCommerce_Back_In_Stock::init( $s );
+		WooCommerce_Consent::init( $s );
 	}
 
 	/**
@@ -254,6 +264,9 @@ final class WooCommerce {
 	 */
 	public static function order_created( $order ) {
 		$id = $order instanceof \WC_Order ? $order->get_id() : (int) $order;
+		if ( $order instanceof \WC_Order && self::opted_in( $order ) ) {
+			self::record_optin( $order );
+		}
 		if ( $id ) {
 			Jobs::add(
 				'wc_order',
@@ -704,6 +717,10 @@ final class WooCommerce {
 	 * @return void
 	 */
 	public static function classic_optin_field() {
+		// Customers who are already subscribed don't need to be asked again.
+		if ( is_user_logged_in() && WooCommerce_Consent::SUBSCRIBED === WooCommerce_Consent::state_of_user( get_current_user_id() ) ) {
+			return;
+		}
 		woocommerce_form_field(
 			'emailit_optin',
 			array(
@@ -727,7 +744,25 @@ final class WooCommerce {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce verified the checkout nonce before this hook.
 		$optin = ! empty( $_POST['emailit_optin'] );
 		$order->update_meta_data( '_emailit_optin', $optin ? 'yes' : 'no' );
+		if ( $optin ) {
+			self::record_optin( $order );
+		}
 		self::stamp_cart( $order );
+	}
+
+	/**
+	 * Note on the customer's account that they subscribed at checkout.
+	 *
+	 * @param \WC_Order $order Order.
+	 * @return void
+	 */
+	private static function record_optin( $order ) {
+		$user = $order->get_customer_id() ? get_userdata( $order->get_customer_id() ) : false;
+		if ( $user ) {
+			WooCommerce_Consent::record_user( $user, WooCommerce_Consent::SUBSCRIBED );
+		} else {
+			WooCommerce_Consent::record( (string) $order->get_billing_email(), WooCommerce_Consent::SUBSCRIBED );
+		}
 	}
 
 	/**

@@ -29,7 +29,67 @@ final class Webhooks {
 	 * @return array<int, string>
 	 */
 	public static function events() {
-		return array( 'email.delivered', 'email.bounced', 'email.complained', 'email.rejected', 'email.failed', 'email.suppressed', 'email.held', 'email.loaded', 'email.clicked' );
+		$events = array( 'email.delivered', 'email.bounced', 'email.complained', 'email.rejected', 'email.failed', 'email.suppressed', 'email.held', 'email.loaded', 'email.clicked' );
+		if ( Integrations\WooCommerce_Consent::enabled() ) {
+			$events = array_merge( $events, Integrations\WooCommerce_Consent::EVENTS );
+		}
+		return $events;
+	}
+
+	/**
+	 * The webhook's filter: this site's emails, and with consent sync the shop
+	 * audience's subscriber changes and global unsubscribes. Other sites' and
+	 * other audiences' events never reach this site.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function filter() {
+		$rules = array(
+			array(
+				'field'    => 'meta.wp_site',
+				'operator' => 'equals',
+				'value'    => Settings::site_id(),
+			),
+		);
+		if ( Integrations\WooCommerce_Consent::enabled() ) {
+			$rules[] = array(
+				'field'    => 'audience.id',
+				'operator' => 'equals',
+				'value'    => Integrations\WooCommerce_Consent::audience(),
+			);
+			$rules[] = array(
+				'field'    => 'previous.unsubscribed',
+				'operator' => 'is_set',
+			);
+		}
+		return array(
+			'match' => 'any',
+			'rules' => $rules,
+		);
+	}
+
+	/**
+	 * Bring the webhook this plugin created in line with the settings (events and filter).
+	 *
+	 * @return void
+	 */
+	public static function sync() {
+		$config = self::config();
+		if ( '' === $config['id'] || ! Settings::is_configured() ) {
+			return;
+		}
+		$response = Api::post(
+			'webhooks/' . rawurlencode( $config['id'] ),
+			array(
+				'events' => self::events(),
+				'filter' => self::filter(),
+			),
+			array( 'timeout' => 10 )
+		);
+		if ( 404 === $response->status ) {
+			// Deleted in Emailit: create it again.
+			self::create();
+		}
 	}
 
 	/**
@@ -131,16 +191,7 @@ final class Webhooks {
 				'url'     => $url,
 				'events'  => self::events(),
 				'enabled' => true,
-				'filter'  => array(
-					'match' => 'all',
-					'rules' => array(
-						array(
-							'field'    => 'meta.wp_site',
-							'operator' => 'equals',
-							'value'    => Settings::site_id(),
-						),
-					),
-				),
+				'filter'  => self::filter(),
 			)
 		);
 		if ( ! $response->ok() || empty( $response->body['secret'] ) ) {

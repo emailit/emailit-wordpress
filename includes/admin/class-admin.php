@@ -19,6 +19,7 @@ use Emailit\WordPress\Webhooks;
 use Emailit\WordPress\Integrations\Integrations;
 use Emailit\WordPress\Integrations\Users;
 use Emailit\WordPress\Integrations\WooCommerce;
+use Emailit\WordPress\Integrations\WooCommerce_Coupons;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -40,7 +41,7 @@ final class Admin {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'notices' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( EMAILIT_FILE ), array( __CLASS__, 'action_links' ) );
-		foreach ( array( 'test', 'queue', 'email', 'integrations', 'webhook', 'sync', 'refresh' ) as $action ) {
+		foreach ( array( 'test', 'queue', 'email', 'integrations', 'webhook', 'sync', 'refresh', 'coupons' ) as $action ) {
 			add_action( 'admin_post_emailit_' . $action, array( __CLASS__, 'handle_' . $action ) );
 		}
 		add_action( 'update_option_' . Settings::OPTION, array( __CLASS__, 'settings_saved' ), 10, 2 );
@@ -507,18 +508,24 @@ final class Admin {
 			Integrations::save(
 				'woocommerce',
 				array(
-					'enabled'      => ! empty( $wc_in['enabled'] ),
-					'orders'       => ! empty( $wc_in['orders'] ),
-					'products'     => ! empty( $wc_in['products'] ),
-					'carts'        => ! empty( $wc_in['carts'] ),
-					'optin'        => ! empty( $wc_in['optin'] ),
-					'optin_label'  => isset( $wc_in['optin_label'] ) ? sanitize_text_field( $wc_in['optin_label'] ) : '',
-					'audience'     => isset( $wc_in['audience'] ) ? sanitize_text_field( $wc_in['audience'] ) : '',
-					'tracking'     => ! empty( $wc_in['tracking'] ),
-					'tracking_key' => '' !== $key ? $key : (string) $old['tracking_key'],
-					'identify'     => ! empty( $wc_in['identify'] ),
+					'enabled'       => ! empty( $wc_in['enabled'] ),
+					'orders'        => ! empty( $wc_in['orders'] ),
+					'products'      => ! empty( $wc_in['products'] ),
+					'carts'         => ! empty( $wc_in['carts'] ),
+					'optin'         => ! empty( $wc_in['optin'] ),
+					'optin_label'   => isset( $wc_in['optin_label'] ) ? sanitize_text_field( $wc_in['optin_label'] ) : '',
+					'audience'      => isset( $wc_in['audience'] ) ? sanitize_text_field( $wc_in['audience'] ) : '',
+					'tracking'      => ! empty( $wc_in['tracking'] ),
+					'tracking_key'  => '' !== $key ? $key : (string) $old['tracking_key'],
+					'identify'      => ! empty( $wc_in['identify'] ),
+					'back_in_stock' => ! empty( $wc_in['back_in_stock'] ),
+					'bis_optin'     => ! empty( $wc_in['bis_optin'] ),
+					'consent'       => ! empty( $wc_in['consent'] ),
+					'account_optin' => ! empty( $wc_in['account_optin'] ),
 				)
 			);
+			// The webhook carries consent changes only while consent sync is on.
+			Webhooks::sync();
 		}
 
 		if ( isset( $_POST['users'] ) ) {
@@ -566,6 +573,35 @@ final class Admin {
 			Webhooks::disable();
 			self::flash( 'success', esc_html__( 'Delivery tracking is off.', 'emailit' ) );
 		}
+		self::back( 'emailit-integrations' );
+	}
+
+	/**
+	 * Coupons: link, sync now, unlink.
+	 *
+	 * @return void
+	 */
+	public static function handle_coupons() {
+		self::require_cap();
+		check_admin_referer( 'emailit_coupons' );
+		$do        = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
+		$coupon_id = isset( $_POST['coupon_id'] ) ? sanitize_text_field( wp_unslash( $_POST['coupon_id'] ) ) : '';
+		if ( 'link' === $do ) {
+			$result = WooCommerce_Coupons::link( $coupon_id, isset( $_POST['template_id'] ) ? absint( $_POST['template_id'] ) : 0, isset( $_POST['min_ready'] ) ? absint( $_POST['min_ready'] ) : 100 );
+			if ( is_wp_error( $result ) ) {
+				self::flash( 'error', esc_html( $result->get_error_message() ) );
+			} else {
+				self::flash( 'success', esc_html__( 'Coupon linked. Its codes are being created in WooCommerce in the background.', 'emailit' ) );
+			}
+		} elseif ( 'sync' === $do ) {
+			Jobs::add( 'wc_coupons_sync', array( 'coupon_id' => $coupon_id ), 'coupons:' . $coupon_id );
+			Dispatcher::run();
+			self::flash( 'success', esc_html__( 'Coupon synced.', 'emailit' ) );
+		} elseif ( 'unlink' === $do ) {
+			WooCommerce_Coupons::unlink( $coupon_id );
+			self::flash( 'success', esc_html__( 'Coupon unlinked. The WooCommerce coupons already created stay.', 'emailit' ) );
+		}
+		Plugin::schedule_queue();
 		self::back( 'emailit-integrations' );
 	}
 
