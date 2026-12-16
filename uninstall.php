@@ -10,6 +10,15 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 /**
+ * Whether Emailit for WooCommerce is installed, so the 1.x store data it imports must stay.
+ *
+ * @return bool
+ */
+function emailit_uninstall_keeps_store_data() {
+	return defined( 'EMAILIT_WOOCOMMERCE_VERSION' ) || file_exists( WP_PLUGIN_DIR . '/emailit-for-woocommerce/emailit-for-woocommerce.php' );
+}
+
+/**
  * Remove the plugin's data from the current site.
  *
  * @return void
@@ -43,14 +52,18 @@ function emailit_uninstall_site() {
 	foreach ( array( 'emailit_settings', 'emailit_throttle', 'emailit_db_version', 'emailit_queue_lock', 'emailit_account', 'emailit_webhook', 'emailit_integrations', 'emailit_commerce', 'emailit_seen_forms', 'emailit_wc_products', 'emailit_wc_import', 'emailit_activated' ) as $option ) {
 		delete_option( $option );
 	}
-	delete_option( 'emailit_wc_coupons' );
 	delete_transient( 'emailit_audiences' );
 	delete_transient( 'emailit_coupons' );
 	wp_clear_scheduled_hook( 'emailit_wc_coupons_sync' );
-	// Left by the 1.x WooCommerce store sync, if 2.0 never got to remove it. WooCommerce coupons it created stay, so sent codes keep working.
-	delete_metadata( 'user', 0, 'emailit_marketing', '', true );
-	delete_metadata( 'user', 0, 'emailit_marketing_at', '', true );
-	delete_metadata( 'post', 0, '_emailit_bis_waiting', '', true );
+	// Left by the 1.x WooCommerce store sync: newsletter consent, coupon links and back in stock counters.
+	// Emailit for WooCommerce imports them when it's activated, so they stay while it's installed.
+	// WooCommerce coupons 1.x created always stay, so sent codes keep working.
+	if ( ! emailit_uninstall_keeps_store_data() ) {
+		delete_option( 'emailit_wc_coupons' );
+		delete_metadata( 'user', 0, 'emailit_marketing', '', true );
+		delete_metadata( 'user', 0, 'emailit_marketing_at', '', true );
+		delete_metadata( 'post', 0, '_emailit_bis_waiting', '', true );
+	}
 	delete_transient( 'emailit_webhook_seen' );
 	wp_clear_scheduled_hook( 'emailit_process_queue' );
 	wp_clear_scheduled_hook( 'emailit_cleanup' );

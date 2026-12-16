@@ -79,10 +79,15 @@ final class WooCommerce {
 
 	/**
 	 * Remove what the 1.x store sync left: its settings, queued jobs, the
-	 * hourly coupon sync, the consent and back in stock records, and the
-	 * consent events on the webhook. WooCommerce coupons it created stay, so
-	 * codes in sent emails keep working. Runs once: afterwards nothing is left
-	 * to find.
+	 * hourly coupon sync and the consent events on the webhook. Runs once:
+	 * afterwards nothing is left to find.
+	 *
+	 * Kept for Emailit for WooCommerce, which imports them when it's activated
+	 * and then deletes them: customers' newsletter consent (user meta
+	 * emailit_marketing and emailit_marketing_at), the coupon links (option
+	 * emailit_wc_coupons) and the back in stock counters (post meta
+	 * _emailit_bis_waiting). WooCommerce coupons 1.x created stay too, so codes
+	 * in sent emails keep working.
 	 *
 	 * @return void
 	 */
@@ -96,14 +101,11 @@ final class WooCommerce {
 			unset( $integrations['woocommerce'] );
 			update_option( 'emailit_integrations', $integrations, false );
 		}
-		foreach ( array( 'emailit_commerce', 'emailit_wc_products', 'emailit_wc_import', 'emailit_wc_coupons' ) as $option ) {
+		foreach ( array( 'emailit_commerce', 'emailit_wc_products', 'emailit_wc_import' ) as $option ) {
 			delete_option( $option );
 		}
 		delete_transient( 'emailit_coupons' );
 		wp_clear_scheduled_hook( 'emailit_wc_coupons_sync' );
-		delete_metadata( 'user', 0, 'emailit_marketing', '', true );
-		delete_metadata( 'user', 0, 'emailit_marketing_at', '', true );
-		delete_metadata( 'post', 0, '_emailit_bis_waiting', '', true );
 		Jobs::forget( self::RETIRED_JOBS );
 		// Consent sync subscribed the webhook to subscriber events; back to this site's emails only.
 		Webhooks::sync();
