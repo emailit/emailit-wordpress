@@ -80,7 +80,7 @@ final class Settings_Page {
 											<?php
 											printf(
 												/* translators: 1: dashboard path, 2: constant example. */
-												esc_html__( 'Create a key in Emailit under %1$s. A Full Access key enables contacts, audiences, WooCommerce sync and delivery tracking; a Sending Only key only sends email. To keep the key out of the database, add %2$s to wp-config.php instead.', 'emailit' ),
+												esc_html__( 'Create a key in Emailit under %1$s. A Full Access key enables contacts, audiences and delivery tracking; a Sending Only key only sends email. To keep the key out of the database, add %2$s to wp-config.php instead.', 'emailit' ),
 												'<strong>' . esc_html__( 'Email API > API Keys', 'emailit' ) . '</strong>',
 												"<code>define( 'EMAILIT_API_KEY', 'secret_…' );</code>"
 											);
@@ -213,7 +213,7 @@ final class Settings_Page {
 						<h2><?php esc_html_e( 'Next steps', 'emailit' ); ?></h2>
 						<ul class="emailit-list">
 							<li><a href="<?php echo esc_url( Admin::url( 'emailit-integrations' ) ); ?>"><?php esc_html_e( 'Turn on delivery tracking', 'emailit' ); ?></a></li>
-							<li><a href="<?php echo esc_url( Admin::url( 'emailit-integrations' ) ); ?>"><?php esc_html_e( 'Connect WooCommerce and your forms', 'emailit' ); ?></a></li>
+							<li><a href="<?php echo esc_url( Admin::url( 'emailit-integrations' ) ); ?>"><?php esc_html_e( 'Connect your forms and users', 'emailit' ); ?></a></li>
 							<li><a href="https://emailit.com/docs/frameworks/wordpress/" target="_blank" rel="noopener"><?php esc_html_e( 'WordPress guide', 'emailit' ); ?></a></li>
 							<li><a href="https://emailit.com/docs/api-reference/rate-limits/" target="_blank" rel="noopener"><?php esc_html_e( 'Sending limits', 'emailit' ); ?></a></li>
 						</ul>

@@ -75,7 +75,7 @@ final class Integrations {
 	/**
 	 * Saved integration settings.
 	 *
-	 * @param string $section forms, woocommerce or users.
+	 * @param string $section forms or users.
 	 * @return array<string, mixed>
 	 */
 	public static function settings( $section ) {

@@ -1,18 +1,18 @@
 === Emailit ===
 Contributors: emailit
-Tags: email, woocommerce, smtp, email log, transactional email
+Tags: email, smtp, email log, transactional email, wp mail
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send WordPress email through the Emailit API with throttling, retries and an email log, and connect WooCommerce and your forms to Emailit.
+Send WordPress email through the Emailit API with throttling, retries and an email log, and connect your forms and users to Emailit.
 
 == Description ==
 
-The official [Emailit](https://emailit.com) plugin. It sends every WordPress email through the Emailit API, keeps a log with delivery status, and brings your shop and forms into Emailit, so you can run campaigns and automations on real customer data.
+The official [Emailit](https://emailit.com) plugin. It sends every WordPress email through the Emailit API, keeps a log with delivery status, and brings your forms and users into Emailit, so you can run campaigns and automations on them.
 
 = Reliable sending =
 
@@ -31,15 +31,7 @@ The official [Emailit](https://emailit.com) plugin. It sends every WordPress ema
 
 = WooCommerce =
 
-* **Orders, products and carts in Emailit Commerce,** for purchase history, revenue per campaign and automation, product blocks and recommendations in emails, and abandoned cart automations. Order changes, refunds and stock levels stay in sync.
-* **Abandoned cart recovery** for signed-in customers and for visitors who typed their email at checkout. The email's link refills their cart.
-* **Newsletter checkbox at checkout,** for the classic and the block checkout. Buyers who tick it are subscribed to the audience you choose.
-* **Email consent in sync both ways.** When a customer unsubscribes in Emailit, or subscribes again, the plugin saves it on their WordPress account: you see it on the Users screen, the customer's profile and their orders. Customers can subscribe and unsubscribe under My Account > Account details, and Emailit hears about it.
-* **Back in stock emails.** A "Notify me" form on sold-out products and variations. When WooCommerce has the item in stock again, Emailit emails everyone who asked, once, with your Back in stock automation. The product's Inventory tab shows how many shoppers are waiting.
-* **Emailit coupon codes as WooCommerce coupons.** Link an Emailit coupon to a WooCommerce coupon you use as a template, and every code your emails hand out is created in WooCommerce with the template's discount and conditions, single use, with the Emailit expiry date. The plugin asks Emailit for more codes before they run out, and redeemed codes are marked as used in Emailit.
-* **Import your catalog and order history** in the background.
-* Optional Emailit tracking script for product views and visitors who arrive from your emails.
-* On plans without Emailit Commerce, buyers become contacts tagged "customer", and orders become c:order_placed and c:order_completed events you can start automations with.
+WooCommerce's emails, like order confirmations and password resets, go through Emailit like every other email. Each one is tagged with its type and order (wc_email and wc_order_id), so you can find it in Emailit and in the log.
 
 = Forms =
 
@@ -67,15 +59,15 @@ The email log is part of WordPress's personal data export and erasure tools (Too
 = Built for developers =
 
 * Add metadata to any email with an `X-Emailit-Meta-<Name>: value` header. It's sent to Emailit as metadata and never reaches the recipient.
-* Actions: `emailit_email_sent`, `emailit_email_queued`, `emailit_marketing_consent_changed`, `emailit_webhook_event` and `emailit_webhook_<type>` (for example `emailit_webhook_email.bounced`).
-* Filters: `emailit_email_payload`, `emailit_contact`, `emailit_woocommerce_order`, `emailit_woocommerce_product`, `emailit_retry_delays`, `emailit_inline_limit`, `emailit_inline_wait` and more.
+* Actions: `emailit_email_sent`, `emailit_email_queued`, `emailit_webhook_event` and `emailit_webhook_<type>` (for example `emailit_webhook_email.bounced`).
+* Filters: `emailit_email_payload`, `emailit_contact`, `emailit_retry_delays`, `emailit_inline_limit`, `emailit_inline_wait` and more.
 * Keep the API key in wp-config.php with `EMAILIT_API_KEY`. A key saved in the settings is stored encrypted.
 
 = Requirements =
 
 * An Emailit account: [sign up](https://dash.emailit.com/register).
 * A sending domain verified in Emailit.
-* An API key. A Sending Only key sends email; a Full Access key also enables contacts, audiences, WooCommerce sync and automatic delivery tracking.
+* An API key. A Sending Only key sends email; a Full Access key also enables contacts, audiences and automatic delivery tracking.
 
 Just want SMTP? [Emailit SMTP](https://wordpress.org/plugins/emailit-smtp/) is a smaller plugin with the same throttling and retries.
 
@@ -85,7 +77,7 @@ Just want SMTP? [Emailit SMTP](https://wordpress.org/plugins/emailit-smtp/) is a
 2. In Emailit, go to Email API > API Keys and create a key. Choose Full Access to use the integrations.
 3. In WordPress, go to Emailit > Settings, paste the key, set the From email to an address on your verified domain, and save.
 4. Send a test email from the same screen.
-5. On Emailit > Integrations, turn on delivery tracking and connect WooCommerce and your forms.
+5. On Emailit > Integrations, turn on delivery tracking and connect your forms.
 
 == Frequently Asked Questions ==
 
@@ -105,14 +97,6 @@ Yes. A queued email has been accepted for delivery, so plugins don't show an err
 
 With a Full Access key, Turn on delivery tracking creates a webhook in your Emailit workspace that only receives this site's emails, and stores its signing secret. Emailit then calls /wp-json/emailit/v1/webhook when an email is delivered, bounces, is opened or clicked, and every request's signature is checked. Your site has to be reachable over HTTPS. With a Sending Only key, create the webhook in Emailit yourself and paste its signing secret.
 
-= Do I need Emailit Commerce for WooCommerce? =
-
-Orders, products, carts, revenue reporting, back in stock emails and coupon codes use Emailit Commerce, which is included with the Pro and Business plans. On other plans, buyers are saved as contacts, their email consent stays in sync, orders are sent as events, and every WooCommerce email is still sent, logged and tagged.
-
-= Is the tracking script loaded on my site? =
-
-Only if you turn it on under Integrations > WooCommerce. It's off by default. If you use it, mention Emailit in your privacy policy and cookie notice.
-
 = How fast does the queue run? =
 
 The queue runs on WP-Cron every minute while it has emails or sync jobs, and the plugin starts WP-Cron right after something is queued. If your site disables WP-Cron, run wp-cron.php from a system cron job every minute.
@@ -130,8 +114,7 @@ Yes. Each site has its own settings, log and integrations.
 1. Settings: status with your limits, connection, sender and delivery options, and a test email.
 2. The email log with delivery status and the plugin that sent each email.
 3. One email: details, delivery events, content, and Send again.
-4. Integrations: delivery tracking, WooCommerce with email consent, back in stock and coupons, forms and WordPress users.
-5. The Notify me form on a sold-out WooCommerce product.
+4. Integrations: delivery tracking, forms and WordPress users.
 
 == External services ==
 
@@ -139,14 +122,16 @@ This plugin connects to Emailit, an email delivery and marketing service. Withou
 
 * **Sending email** (api.emailit.com, or smtp.emailit.com when you choose SMTP): every email WordPress sends, with its recipients, sender, subject, content, headers, attachments and metadata (this site's address, the plugin that sent it, and for WooCommerce emails the email type and order number). Sent when WordPress sends an email, after you saved an API key.
 * **Account checks** (api.emailit.com): which domains are verified and which audiences exist, when you open the plugin's screens (cached for 12 hours and 10 minutes).
-* **Delivery tracking** (api.emailit.com): when you turn it on, the plugin creates a webhook in your Emailit workspace with this site's webhook address, and Emailit then sends delivery events, and changes to your shop customers' newsletter subscription when email consent sync is on, to your site. Turning it off or deleting the plugin deletes that webhook.
-* **Contacts and events** (api.emailit.com): only for the integrations you turn on. Form submissions (email address, names, the form's fields), new and updated WordPress users (email address, names, role), and WooCommerce buyers, orders, products, carts, newsletter choices made under My Account, and back in stock requests (the shopper's email address, the product and, if they ticked it, their newsletter choice).
-* **Coupons** (api.emailit.com): only for Emailit coupons you link to WooCommerce. The plugin reads the coupon and its codes, and asks Emailit to generate more codes when fewer are ready than you set. It sends no personal data.
-* **Tracking script** (js.emailit.com): only if you turn it on. Loads a script on your shop's pages that sends product views, and optionally the signed-in customer's email address, to Emailit.
+* **Delivery tracking** (api.emailit.com): when you turn it on, the plugin creates a webhook in your Emailit workspace with this site's webhook address, and Emailit then sends delivery events to your site. Turning it off or deleting the plugin deletes that webhook.
+* **Contacts and events** (api.emailit.com): only for the integrations you turn on. Form submissions (email address, names, the form's fields) and new and updated WordPress users (email address, names, role).
 
 Emailit [Terms of Service](https://emailit.com/terms-of-service/) and [Privacy Policy](https://emailit.com/privacy-policy/).
 
 == Changelog ==
+
+= 2.0.0 =
+* Version numbers now follow the Emailit API: 2.x talks to API v2.
+* WooCommerce store sync (customers, consent, orders, products, carts, back in stock, coupons and the tracking script) moves to a dedicated extension, Emailit for WooCommerce. This plugin keeps sending WooCommerce's emails and tagging them with their type and order. Updating from 1.x removes the old store sync settings and queued sync jobs; WooCommerce coupons it created stay.
 
 = 1.1.0 =
 * WooCommerce: email consent syncs both ways. Unsubscribes and resubscribes in Emailit are saved on the customer's account and shown on the Users screen, the profile and orders, and customers can change their subscription under My Account.
@@ -158,6 +143,9 @@ Emailit [Terms of Service](https://emailit.com/terms-of-service/) and [Privacy P
 * First release: sending through the Emailit API or SMTP, throttling from Emailit's rate limit headers, queue and retries with idempotency keys, email log with delivery status, WooCommerce, form and user integrations.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+WooCommerce store sync moves to a dedicated extension, Emailit for WooCommerce. WooCommerce emails are still sent and tagged.
 
 = 1.1.0 =
 WooCommerce back in stock emails, email consent synced both ways, and Emailit coupon codes as WooCommerce coupons.

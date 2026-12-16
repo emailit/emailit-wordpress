@@ -47,7 +47,7 @@ function emailit_uninstall_site() {
 	delete_transient( 'emailit_audiences' );
 	delete_transient( 'emailit_coupons' );
 	wp_clear_scheduled_hook( 'emailit_wc_coupons_sync' );
-	// Consent and back-in-stock counts the plugin kept. WooCommerce coupons it created stay, so sent codes keep working.
+	// Left by the 1.x WooCommerce store sync, if 2.0 never got to remove it. WooCommerce coupons it created stay, so sent codes keep working.
 	delete_metadata( 'user', 0, 'emailit_marketing', '', true );
 	delete_metadata( 'user', 0, 'emailit_marketing_at', '', true );
 	delete_metadata( 'post', 0, '_emailit_bis_waiting', '', true );

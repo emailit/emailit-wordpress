@@ -253,4 +253,16 @@ final class Jobs {
 		global $wpdb;
 		$wpdb->delete( self::table(), array( 'status' => 'failed' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table.
 	}
+
+	/**
+	 * Delete every job of these types, whatever its status, for job types the plugin no longer handles.
+	 *
+	 * @param array<int, string> $types Job types.
+	 * @return void
+	 */
+	public static function forget( array $types ) {
+		foreach ( $types as $type ) {
+			$GLOBALS['wpdb']->delete( self::table(), array( 'type' => (string) $type ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table.
+		}
+	}
 }

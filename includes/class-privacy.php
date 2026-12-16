@@ -37,7 +37,7 @@ final class Privacy {
 			return;
 		}
 		$text  = '<p>' . __( 'This site sends its emails, such as order confirmations, password resets and replies to forms, through Emailit, an email delivery service. Emailit receives each email\'s recipients, sender, subject, content and attachments in order to deliver it, and records whether it was delivered, opened or clicked.', 'emailit' ) . '</p>';
-		$text .= '<p>' . __( 'If you fill in a form or place an order and the site connects them to Emailit, your email address, name and the details you entered may also be stored in Emailit as a contact, and you may be subscribed to a newsletter if you agreed to it.', 'emailit' ) . '</p>';
+		$text .= '<p>' . __( 'If you fill in a form or create an account and the site connects them to Emailit, your email address, name and the details you entered may also be stored in Emailit as a contact, and you may be subscribed to a newsletter if you agreed to it.', 'emailit' ) . '</p>';
 		$text .= '<p>' . sprintf(
 			/* translators: %s: link to Emailit's privacy policy. */
 			__( 'See Emailit\'s privacy policy: %s', 'emailit' ),

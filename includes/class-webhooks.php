@@ -29,47 +29,29 @@ final class Webhooks {
 	 * @return array<int, string>
 	 */
 	public static function events() {
-		$events = array( 'email.delivered', 'email.bounced', 'email.complained', 'email.rejected', 'email.failed', 'email.suppressed', 'email.held', 'email.loaded', 'email.clicked' );
-		if ( Integrations\WooCommerce_Consent::enabled() ) {
-			$events = array_merge( $events, Integrations\WooCommerce_Consent::EVENTS );
-		}
-		return $events;
+		return array( 'email.delivered', 'email.bounced', 'email.complained', 'email.rejected', 'email.failed', 'email.suppressed', 'email.held', 'email.loaded', 'email.clicked' );
 	}
 
 	/**
-	 * The webhook's filter: this site's emails, and with consent sync the shop
-	 * audience's subscriber changes and global unsubscribes. Other sites' and
-	 * other audiences' events never reach this site.
+	 * The webhook's filter: only this site's emails.
 	 *
 	 * @return array<string, mixed>
 	 */
 	public static function filter() {
-		$rules = array(
-			array(
-				'field'    => 'meta.wp_site',
-				'operator' => 'equals',
-				'value'    => Settings::site_id(),
-			),
-		);
-		if ( Integrations\WooCommerce_Consent::enabled() ) {
-			$rules[] = array(
-				'field'    => 'audience.id',
-				'operator' => 'equals',
-				'value'    => Integrations\WooCommerce_Consent::audience(),
-			);
-			$rules[] = array(
-				'field'    => 'previous.unsubscribed',
-				'operator' => 'is_set',
-			);
-		}
 		return array(
-			'match' => 'any',
-			'rules' => $rules,
+			'match' => 'all',
+			'rules' => array(
+				array(
+					'field'    => 'meta.wp_site',
+					'operator' => 'equals',
+					'value'    => Settings::site_id(),
+				),
+			),
 		);
 	}
 
 	/**
-	 * Bring the webhook this plugin created in line with the settings (events and filter).
+	 * Bring the webhook this plugin created in line with events() and filter().
 	 *
 	 * @return void
 	 */
