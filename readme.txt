@@ -2,7 +2,7 @@
 Contributors: emailit
 Tags: email, smtp, email log, transactional email, wp mail
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 2.0.0
 License: GPLv2 or later
@@ -132,6 +132,7 @@ Emailit [Terms of Service](https://emailit.com/terms-of-service/) and [Privacy P
 = 2.0.0 =
 * Version numbers now follow the Emailit API: 2.x talks to API v2.
 * WooCommerce store sync (customers, consent, orders, products, carts, back in stock, coupons and the tracking script) moves to a dedicated extension, Emailit for WooCommerce. This plugin keeps sending WooCommerce's emails and tagging them with their type and order. Updating from 1.x removes the old store sync settings and queued sync jobs; WooCommerce coupons it created stay.
+* Tested with WordPress 7.2.
 
 = 1.1.0 =
 * WooCommerce: email consent syncs both ways. Unsubscribes and resubscribes in Emailit are saved on the customer's account and shown on the Users screen, the profile and orders, and customers can change their subscription under My Account.

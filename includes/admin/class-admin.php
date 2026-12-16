@@ -120,7 +120,7 @@ final class Admin {
 		if ( false === strpos( (string) $hook, 'emailit' ) ) {
 			return;
 		}
-		wp_enqueue_style( 'emailit-admin', EMAILIT_URL . 'assets/admin.css', array(), EMAILIT_VERSION );
+		wp_enqueue_style( 'emailit-admin', EMAILIT_URL . 'assets/admin.css', array( 'dashicons' ), EMAILIT_VERSION );
 	}
 
 	/**
