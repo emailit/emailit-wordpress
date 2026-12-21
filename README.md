@@ -41,6 +41,7 @@ wp_mail( $to, $subject, $body, array( 'X-Emailit-Meta-Invoice: 2026-0142' ) );
 | `emailit_webhook_<type>` | action | One event type, e.g. `emailit_webhook_email.bounced` |
 | `emailit_email_payload` | filter | The `POST /v2/emails` body |
 | `emailit_contact` | filter | A contact before it's sent to Emailit |
+| `emailit_form_field_shareable` | filter | Whether a submitted form field may be sent to Emailit (`$shareable`, `$field`, `$plugin`). Passwords, payment details, files, signatures and captcha answers never are |
 | `emailit_retry_delays` | filter | Seconds before each retry |
 | `emailit_inline_limit` | filter | Emails one page load sends before queueing (default 10) |
 | `emailit_inline_wait` | filter | Seconds a page load may wait for the per-second limit (default 2) |

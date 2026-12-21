@@ -76,26 +76,84 @@ final class Fluent_Forms extends Form_Integration {
 	 */
 	public function submitted( $entry_id, $form_data, $form ) {
 		unset( $entry_id );
-		$out = array();
+		// Posted data has no field types: they come from the form's definition.
+		$inputs = self::inputs( $form );
+		$out    = array();
 		foreach ( (array) $form_data as $key => $value ) {
-			if ( 0 === strpos( (string) $key, '_' ) || in_array( $key, array( '__fluent_form_embded_post_id', '_fluentform_' ), true ) ) {
+			$key = (string) $key;
+			if ( 0 === strpos( $key, '_' ) ) {
 				continue;
 			}
-			$type = '';
+			$type  = isset( $inputs[ $key ] ) ? $inputs[ $key ]['type'] : '';
+			$label = isset( $inputs[ $key ] ) ? $inputs[ $key ]['label'] : '';
 			if ( is_array( $value ) && ( isset( $value['first_name'] ) || isset( $value['last_name'] ) ) ) {
 				$value = array(
 					'first' => isset( $value['first_name'] ) ? (string) $value['first_name'] : '',
 					'last'  => isset( $value['last_name'] ) ? (string) $value['last_name'] : '',
 				);
 				$type  = 'name';
-			} elseif ( preg_match( '/terms|gdpr|consent|newsletter|subscribe/i', (string) $key ) ) {
+			} elseif ( 'checkbox' === $type || ( '' === $type && preg_match( '/terms|gdpr|consent|newsletter|subscribe/i', $key ) ) ) {
 				$type = 'checkbox';
+				// A ticked single box posts "on": use its label, so the consent check can read it.
 				if ( $value && ! is_array( $value ) && in_array( strtolower( (string) $value ), array( 'on', 'yes', '1', 'true' ), true ) ) {
-					$value = (string) $key;
+					$value = '' !== $label ? $label : $key;
 				}
 			}
-			$out[] = self::field( (string) $key, '', $type, $value );
+			$out[] = self::field( $key, $label, $type, $value );
 		}
 		$this->handle( isset( $form->id ) ? (string) $form->id : '', isset( $form->title ) ? (string) $form->title : '', $out );
+	}
+
+	/**
+	 * The form's inputs by name, with their type and label, from its definition.
+	 *
+	 * @param object $form Form.
+	 * @return array<string, array{type: string, label: string}>
+	 */
+	private static function inputs( $form ) {
+		$fields = isset( $form->form_fields ) ? $form->form_fields : '';
+		$data   = is_string( $fields ) ? json_decode( $fields, true ) : json_decode( (string) wp_json_encode( $fields ), true );
+		$out    = array();
+		if ( is_array( $data ) ) {
+			self::collect( $data, $out );
+		}
+		return $out;
+	}
+
+	/**
+	 * Collect inputs from a part of the form definition, including those inside containers.
+	 *
+	 * @param array<mixed>                                      $node Part of the definition.
+	 * @param array<string, array{type: string, label: string}> $out  Inputs found so far.
+	 * @return void
+	 */
+	private static function collect( array $node, array &$out ) {
+		if ( isset( $node['element'], $node['attributes']['name'] ) && is_string( $node['element'] ) && is_scalar( $node['attributes']['name'] ) ) {
+			$element = $node['element'];
+			$types   = array(
+				'input_password'      => 'password',
+				'input_file'          => 'file',
+				'input_image'         => 'file',
+				'input_hidden'        => 'hidden',
+				'recaptcha'           => 'captcha',
+				'hcaptcha'            => 'captcha',
+				'turnstile'           => 'captcha',
+				'input_email'         => 'email',
+				'input_name'          => 'name',
+				'input_checkbox'      => 'checkbox',
+				'terms_and_condition' => 'checkbox',
+				'gdpr_agreement'      => 'checkbox',
+			);
+
+			$out[ (string) $node['attributes']['name'] ] = array(
+				'type'  => isset( $types[ $element ] ) ? $types[ $element ] : $element,
+				'label' => isset( $node['settings']['label'] ) && is_scalar( $node['settings']['label'] ) ? trim( wp_strip_all_tags( (string) $node['settings']['label'] ) ) : '',
+			);
+		}
+		foreach ( $node as $child ) {
+			if ( is_array( $child ) ) {
+				self::collect( $child, $out );
+			}
+		}
 	}
 }

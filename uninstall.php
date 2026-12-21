@@ -68,10 +68,14 @@ function emailit_uninstall_site() {
 	wp_clear_scheduled_hook( 'emailit_process_queue' );
 	wp_clear_scheduled_hook( 'emailit_cleanup' );
 
+	// Stored attachments: uploads/emailit, and uploads/emailit-queue from version 2.0 and older.
 	$uploads = wp_upload_dir( null, false );
 	if ( empty( $uploads['error'] ) ) {
-		$dir = trailingslashit( $uploads['basedir'] ) . 'emailit-queue';
-		if ( is_dir( $dir ) ) {
+		foreach ( array( 'emailit', 'emailit-queue' ) as $folder ) {
+			$dir = trailingslashit( $uploads['basedir'] ) . $folder;
+			if ( ! is_dir( $dir ) ) {
+				continue;
+			}
 			foreach ( (array) scandir( $dir ) as $file ) {
 				if ( is_file( $dir . '/' . $file ) ) {
 					wp_delete_file( $dir . '/' . $file );

@@ -512,7 +512,7 @@ final class Email_Log {
 			}
 			$where = $wpdb->prepare( 'id IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')', $ids );
 		}
-		foreach ( (array) $wpdb->get_col( "SELECT message FROM {$table} WHERE {$where} AND message LIKE '%emailit-queue%'" ) as $json ) {
+		foreach ( (array) $wpdb->get_col( "SELECT message FROM {$table} WHERE {$where} AND ( message LIKE '%\"stored\":%' OR message LIKE '%emailit-queue%' )" ) as $json ) {
 			$message = Message::from_json( (string) $json );
 			if ( $message ) {
 				$message->delete_files();
@@ -600,6 +600,7 @@ final class Email_Log {
 			$more = 500 === count( $ids );
 		} while ( $more && microtime( true ) < $deadline );
 		Jobs::cleanup();
+		Message::remove_legacy_dir();
 		if ( self::count( 'queued' ) || self::count( 'sending' ) || Jobs::count_queued() ) {
 			Plugin::schedule_queue();
 		}

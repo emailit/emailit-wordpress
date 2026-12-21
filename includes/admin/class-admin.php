@@ -435,7 +435,7 @@ final class Admin {
 			unset( $message->data['idempotency_key'] );
 			$dropped = 0;
 			foreach ( (array) $message->get( 'attachments', array() ) as $i => $a ) {
-				if ( ! isset( $a['content'] ) && empty( $a['path'] ) ) {
+				if ( ! Message::has_content( $a ) ) {
 					unset( $message->data['attachments'][ $i ] );
 					++$dropped;
 				}

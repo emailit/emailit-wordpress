@@ -141,7 +141,7 @@ final class Api_Transport {
 		$attachments = array();
 		foreach ( (array) $message->get( 'attachments', array() ) as $a ) {
 			// A logged email keeps only attachment names; it's sent again without them.
-			if ( isset( $a['content'] ) || ! empty( $a['path'] ) ) {
+			if ( Message::has_content( $a ) ) {
 				$attachments[] = self::attachment( $a );
 			}
 		}
@@ -194,20 +194,10 @@ final class Api_Transport {
 	 * @throws \RuntimeException When the file can't be read.
 	 */
 	private static function attachment( array $a ) {
-		if ( isset( $a['content'] ) ) {
-			$content = (string) $a['content'];
-		} else {
-			$path = isset( $a['path'] ) ? (string) $a['path'] : '';
-			if ( '' === $path || ! is_readable( $path ) ) {
-				/* translators: %s: file name. */
-				throw new \RuntimeException( esc_html( sprintf( __( 'The attachment %s no longer exists.', 'emailit' ), wp_basename( $path ) ) ) );
-			}
-			$raw = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local attachment file.
-			if ( false === $raw ) {
-				/* translators: %s: file name. */
-				throw new \RuntimeException( esc_html( sprintf( __( 'The attachment %s could not be read.', 'emailit' ), wp_basename( $path ) ) ) );
-			}
-			$content = base64_encode( $raw ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- The API takes attachments base64 encoded.
+		$content = Message::base64( $a );
+		if ( null === $content ) {
+			/* translators: %s: file name. */
+			throw new \RuntimeException( esc_html( sprintf( __( 'The attachment %s no longer exists.', 'emailit' ), '' !== (string) $a['name'] ? (string) $a['name'] : wp_basename( isset( $a['path'] ) ? (string) $a['path'] : '' ) ) ) );
 		}
 
 		$type = '' !== $a['type'] ? (string) $a['type'] : 'application/octet-stream';

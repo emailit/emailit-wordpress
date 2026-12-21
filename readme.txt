@@ -4,7 +4,7 @@ Tags: email, smtp, email log, transactional email, wp mail
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,9 @@ Save people who fill in your forms as Emailit contacts, subscribe them to an aud
 * Formidable Forms
 * Forminator
 
-The plugin finds the email address, names and consent checkbox in each form by field type and label, so there's nothing to map.
+The plugin finds the email address, names and consent checkbox in each form by field type and label, so there's nothing to map. Passwords, payment details, file uploads, signatures and captcha answers are never sent to Emailit.
+
+Nothing is sent until you connect a form on Emailit > Integrations.
 
 = WordPress users =
 
@@ -60,7 +62,7 @@ The email log is part of WordPress's personal data export and erasure tools (Too
 
 * Add metadata to any email with an `X-Emailit-Meta-<Name>: value` header. It's sent to Emailit as metadata and never reaches the recipient.
 * Actions: `emailit_email_sent`, `emailit_email_queued`, `emailit_webhook_event` and `emailit_webhook_<type>` (for example `emailit_webhook_email.bounced`).
-* Filters: `emailit_email_payload`, `emailit_contact`, `emailit_retry_delays`, `emailit_inline_limit`, `emailit_inline_wait` and more.
+* Filters: `emailit_email_payload`, `emailit_contact`, `emailit_form_field_shareable`, `emailit_retry_delays`, `emailit_inline_limit`, `emailit_inline_wait` and more.
 * Keep the API key in wp-config.php with `EMAILIT_API_KEY`. A key saved in the settings is stored encrypted.
 
 = Requirements =
@@ -95,7 +97,13 @@ Yes. A queued email has been accepted for delivery, so plugins don't show an err
 
 = How does delivery tracking work? =
 
-With a Full Access key, Turn on delivery tracking creates a webhook in your Emailit workspace that only receives this site's emails, and stores its signing secret. Emailit then calls /wp-json/emailit/v1/webhook when an email is delivered, bounces, is opened or clicked, and every request's signature is checked. Your site has to be reachable over HTTPS. With a Sending Only key, create the webhook in Emailit yourself and paste its signing secret.
+Delivery tracking is off until you turn it on under Emailit > Integrations. With a Full Access key, turning it on creates a webhook in your Emailit workspace that only receives this site's emails, and the plugin stores its signing secret. Emailit then calls /wp-json/emailit/v1/webhook when an email is delivered, bounces, is opened or clicked, and the plugin checks every request's signature. Your site has to be reachable over HTTPS. With a Sending Only key, create the webhook in Emailit yourself and paste its signing secret.
+
+= Does the plugin track my visitors or collect data about my site? =
+
+No. The plugin adds nothing to your site's pages, and it doesn't report on you, your visitors or your site to Emailit or anyone else. It only talks to the Emailit account whose API key you saved, to do what you set up: send WordPress email, and, if you turn them on, delivery tracking and the form and user integrations. Everything it sends is listed under External services below.
+
+Whether emails record opens and clicks is a setting of your sending domain in Emailit. You can turn it off for WordPress email under Emailit > Settings > Open and click tracking.
 
 = How fast does the queue run? =
 
@@ -123,11 +131,16 @@ This plugin connects to Emailit, an email delivery and marketing service. Withou
 * **Sending email** (api.emailit.com, or smtp.emailit.com when you choose SMTP): every email WordPress sends, with its recipients, sender, subject, content, headers, attachments and metadata (this site's address, the plugin that sent it, and for WooCommerce emails the email type and order number). Sent when WordPress sends an email, after you saved an API key.
 * **Account checks** (api.emailit.com): which domains are verified and which audiences exist, when you open the plugin's screens (cached for 12 hours and 10 minutes).
 * **Delivery tracking** (api.emailit.com): when you turn it on, the plugin creates a webhook in your Emailit workspace with this site's webhook address, and Emailit then sends delivery events to your site. Turning it off or deleting the plugin deletes that webhook.
-* **Contacts and events** (api.emailit.com): only for the integrations you turn on. Form submissions (email address, names, the form's fields) and new and updated WordPress users (email address, names, role).
+* **Contacts and events** (api.emailit.com): only for the integrations you turn on. Submissions of the forms you connect (email address, names and the form's fields, except passwords, payment details, file uploads, signatures and captcha answers) and new and updated WordPress users (email address, names, role).
 
 Emailit [Terms of Service](https://emailit.com/terms-of-service/) and [Privacy Policy](https://emailit.com/privacy-policy/).
 
 == Changelog ==
+
+= 2.0.2 =
+* Attachments of queued emails are stored base64 encoded in uploads/emailit, so a stored file can never run as code. Emails queued by earlier versions are still sent with their attachments.
+* Passwords, payment details, file uploads, signatures and captcha answers in form submissions are never sent to Emailit, now also from Fluent Forms, which doesn't say which type a submitted field is. Developers can exclude more fields with the `emailit_form_field_shareable` filter.
+* The readme explains that delivery tracking is off until you turn it on, and what the plugin sends to Emailit.
 
 = 2.0.1 =
 * Updating from 1.x keeps customers' newsletter consent, the coupon links and the back in stock counters, so Emailit for WooCommerce can import them when you install it. Deleting this plugin removes them, unless Emailit for WooCommerce is installed.
@@ -147,6 +160,9 @@ Emailit [Terms of Service](https://emailit.com/terms-of-service/) and [Privacy P
 * First release: sending through the Emailit API or SMTP, throttling from Emailit's rate limit headers, queue and retries with idempotency keys, email log with delivery status, WooCommerce, form and user integrations.
 
 == Upgrade Notice ==
+
+= 2.0.2 =
+Form passwords, payment details and captcha answers are never sent to Emailit, and queued attachments are stored encoded.
 
 = 2.0.1 =
 Updating from 1.x keeps customers' newsletter consent for Emailit for WooCommerce to import.

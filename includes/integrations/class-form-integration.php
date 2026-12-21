@@ -93,6 +93,16 @@ abstract class Form_Integration {
 			return;
 		}
 
+		// Passwords, payment details, files, signatures and captcha answers never leave the site.
+		$fields = array_values(
+			array_filter(
+				$fields,
+				function ( $field ) {
+					return self::is_shareable( $field, $this->id() );
+				}
+			)
+		);
+
 		$contact = self::map( $fields );
 		if ( '' === $contact['email'] ) {
 			return;
@@ -125,7 +135,7 @@ abstract class Form_Integration {
 				'subscribed' => $subscribe,
 			);
 			foreach ( $fields as $field ) {
-				if ( in_array( $field['type'], array( 'password', 'file', 'upload', 'signature', 'credit_card', 'stripe', 'paypal', 'captcha', 'hidden' ), true ) ) {
+				if ( 'hidden' === strtolower( (string) $field['type'] ) ) {
 					continue;
 				}
 				$key = '' !== (string) $field['key'] ? (string) $field['key'] : (string) $field['label'];
@@ -167,6 +177,31 @@ abstract class Form_Integration {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Whether a submitted field may go to Emailit. Passwords, payment details, files, signatures
+	 * and captcha or spam-check answers never do. They're recognized by the field type the form
+	 * plugin gives and, because some plugins give none, by the field's name and label too.
+	 *
+	 * @param array<string, mixed> $field  Field: key, label, type, value.
+	 * @param string               $plugin Form plugin ID.
+	 * @return bool
+	 */
+	public static function is_shareable( array $field, $plugin = '' ) {
+		$type      = (string) preg_replace( '/[^a-z]/', '', strtolower( (string) $field['type'] ) );
+		$name      = strtolower( $field['key'] . ' ' . $field['label'] );
+		$shareable = ! preg_match( '/password|passwd|file|upload|image|signature|card|stripe|paypal|square|authorize|razorpay|mollie|payment|captcha|turnstile|honeypot|spam|nonce/', $type )
+			&& ! preg_match( '/passw|kennwort|mot de passe|contraseña|contrasena|credit.?card|card.?(number|num|no)(?![a-z])|kartennummer|captcha|turnstile|honeypot|nonce|social.?security|(?<![a-z])(pwd|pin|cvc|cvv2?|csc|iban|ssn|senha|heslo|token|secret)(?![a-z])/u', $name );
+		/**
+		 * Filters whether a submitted form field may be sent to Emailit, in the form_submitted event
+		 * and when the contact is created.
+		 *
+		 * @param bool                 $shareable Whether it may be sent.
+		 * @param array<string, mixed> $field     Field: key, label, type, value.
+		 * @param string               $plugin    Form plugin ID, e.g. fluentforms.
+		 */
+		return (bool) apply_filters( 'emailit_form_field_shareable', $shareable, $field, (string) $plugin );
 	}
 
 	/**
