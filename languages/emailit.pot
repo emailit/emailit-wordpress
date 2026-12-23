@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Emailit 2.0.2\n"
+"Project-Id-Version: Emailit 2.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/emailit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T11:54:47+00:00\n"
+"POT-Creation-Date: 2026-12-23T12:17:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: emailit\n"
@@ -234,33 +234,33 @@ msgstr ""
 msgid "Checked your Emailit account again."
 msgstr ""
 
-#: includes/admin/class-admin.php:511
+#: includes/admin/class-admin.php:512
 msgid "Integrations saved."
 msgstr ""
 
-#: includes/admin/class-admin.php:529
+#: includes/admin/class-admin.php:530
 msgid "Delivery tracking is on. The email log now shows delivered, bounced, opened and clicked."
 msgstr ""
 
-#: includes/admin/class-admin.php:534
+#: includes/admin/class-admin.php:535
 msgid "Paste the webhook's signing secret. It starts with whsec_."
 msgstr ""
 
-#: includes/admin/class-admin.php:537
+#: includes/admin/class-admin.php:538
 msgid "Signing secret saved."
 msgstr ""
 
-#: includes/admin/class-admin.php:541
+#: includes/admin/class-admin.php:542
 msgid "Delivery tracking is off."
 msgstr ""
 
 #. translators: %s: number of users.
-#: includes/admin/class-admin.php:565
+#: includes/admin/class-admin.php:566
 #, php-format
 msgid "%s users are being added to Emailit in the background."
 msgstr ""
 
-#: includes/admin/class-admin.php:569
+#: includes/admin/class-admin.php:570
 msgid "Failed sync jobs cleared."
 msgstr ""
 
@@ -368,7 +368,7 @@ msgid "Form"
 msgstr ""
 
 #: includes/admin/class-integrations-page.php:228
-#: includes/admin/class-integrations-page.php:243
+#: includes/admin/class-integrations-page.php:244
 msgid "Connect"
 msgstr ""
 
@@ -377,13 +377,13 @@ msgid "Subscribe to audience"
 msgstr ""
 
 #: includes/admin/class-integrations-page.php:230
-#: includes/admin/class-integrations-page.php:328
+#: includes/admin/class-integrations-page.php:331
 msgid "When"
 msgstr ""
 
 #: includes/admin/class-integrations-page.php:231
-#: includes/admin/class-integrations-page.php:251
-#: includes/admin/class-integrations-page.php:298
+#: includes/admin/class-integrations-page.php:252
+#: includes/admin/class-integrations-page.php:301
 msgid "Tags"
 msgstr ""
 
@@ -391,84 +391,100 @@ msgstr ""
 msgid "Event"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:244
-#: includes/admin/class-integrations-page.php:293
+#: includes/admin/class-integrations-page.php:233
+msgid "Event fields"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:245
+#: includes/admin/class-integrations-page.php:296
 msgid "— Contact only —"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:246
+#: includes/admin/class-integrations-page.php:247
 msgid "When to subscribe"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:247
+#: includes/admin/class-integrations-page.php:248
 msgid "If they tick a newsletter box"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:248
+#: includes/admin/class-integrations-page.php:249
 msgid "Always (sign-up form)"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:252
+#: includes/admin/class-integrations-page.php:253
 msgid "Send c:form_submitted"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:259
+#: includes/admin/class-integrations-page.php:254
+msgid "company, phone"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:254
+msgid "Fields to send with c:form_submitted"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:261
 msgid "The plugin finds the email address, first and last name, and newsletter or consent checkboxes by their field type and label."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:275
-msgid "WordPress users"
+#: includes/admin/class-integrations-page.php:262
+msgid "Emailit gets those, and the c:form_submitted event adds the form's name and only the fields you list under Event fields, by name or label, separated by commas. Nothing else from a submission is sent."
 msgstr ""
 
 #: includes/admin/class-integrations-page.php:278
+msgid "WordPress users"
+msgstr ""
+
+#: includes/admin/class-integrations-page.php:281
 msgid "Sync users"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:280
+#: includes/admin/class-integrations-page.php:283
 msgid "Add new users as Emailit contacts and keep their name and email up to date"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:282
+#: includes/admin/class-integrations-page.php:285
 msgid "Roles"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:287
+#: includes/admin/class-integrations-page.php:290
 msgid "Only these roles; none ticked means every role. Contacts are tagged with role-<name>."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:291
+#: includes/admin/class-integrations-page.php:294
 msgid "Audience"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:294
+#: includes/admin/class-integrations-page.php:297
 msgid "Subscribe new users to this audience. Only choose one if your sign-up form asks for consent."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:302
+#: includes/admin/class-integrations-page.php:305
 msgid "Existing users"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:304
+#: includes/admin/class-integrations-page.php:307
 msgid "Add existing users as contacts"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:305
+#: includes/admin/class-integrations-page.php:308
 msgid "They're added as contacts, not subscribed to the audience."
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:326
+#: includes/admin/class-integrations-page.php:329
 msgid "Sync problems"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:328
+#: includes/admin/class-integrations-page.php:331
 msgid "What"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:328
+#: includes/admin/class-integrations-page.php:331
 msgid "Error"
 msgstr ""
 
-#: includes/admin/class-integrations-page.php:339
+#: includes/admin/class-integrations-page.php:342
 msgid "Clear"
 msgstr ""
 

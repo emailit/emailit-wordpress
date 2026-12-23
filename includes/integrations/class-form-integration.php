@@ -73,6 +73,7 @@ abstract class Form_Integration {
 				'consent'  => 'checkbox',
 				'tags'     => '',
 				'event'    => true,
+				'fields'   => '',
 			)
 		);
 	}
@@ -93,7 +94,7 @@ abstract class Form_Integration {
 			return;
 		}
 
-		// Passwords, payment details, files, signatures and captcha answers never leave the site.
+		// Passwords, payment details, files, signatures and captcha answers are left out.
 		$fields = array_values(
 			array_filter(
 				$fields,
@@ -134,8 +135,10 @@ abstract class Form_Integration {
 				'site'       => Settings::site_id(),
 				'subscribed' => $subscribe,
 			);
+			// Only the fields the site owner listed for the event go with it.
+			$listed = self::field_list( (string) $settings['fields'] );
 			foreach ( $fields as $field ) {
-				if ( 'hidden' === strtolower( (string) $field['type'] ) ) {
+				if ( ! self::is_listed( $field, $listed ) ) {
 					continue;
 				}
 				$key = '' !== (string) $field['key'] ? (string) $field['key'] : (string) $field['label'];
@@ -180,9 +183,48 @@ abstract class Form_Integration {
 	}
 
 	/**
-	 * Whether a submitted field may go to Emailit. Passwords, payment details, files, signatures
-	 * and captcha or spam-check answers never do. They're recognized by the field type the form
-	 * plugin gives and, because some plugins give none, by the field's name and label too.
+	 * The field names or labels listed for the form_submitted event, case folded.
+	 *
+	 * @param string $names Names or labels, separated by commas.
+	 * @return array<int, string>
+	 */
+	public static function field_list( $names ) {
+		return array_values( array_unique( array_filter( array_map( array( __CLASS__, 'fold' ), explode( ',', (string) $names ) ) ) ) );
+	}
+
+	/**
+	 * Whether a field is one of those listed for the form_submitted event: by its name, with or
+	 * without the field_ prefix the event gives it, or by its label. Case is ignored.
+	 *
+	 * @param array<string, mixed> $field  Field: key, label, type, value.
+	 * @param array<int, string>   $listed Listed names, from field_list().
+	 * @return bool
+	 */
+	public static function is_listed( array $field, array $listed ) {
+		if ( ! $listed ) {
+			return false;
+		}
+		$key   = self::fold( (string) $field['key'] );
+		$names = array_filter( array( $key, '' !== $key ? 'field_' . $key : '', self::fold( (string) $field['label'] ) ) );
+		return (bool) array_intersect( $names, $listed );
+	}
+
+	/**
+	 * Trim and lowercase a field name or label for comparison.
+	 *
+	 * @param string $text Name or label.
+	 * @return string
+	 */
+	private static function fold( $text ) {
+		$text = trim( wp_strip_all_tags( (string) $text ) );
+		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $text, 'UTF-8' ) : strtolower( $text );
+	}
+
+	/**
+	 * Whether a submitted field may go to Emailit, even when it's listed for the event. Passwords,
+	 * payment details, files, signatures and captcha or spam-check answers may not. They're
+	 * recognized by the field type the form plugin gives and, because some plugins give none, by
+	 * the field's name and label too.
 	 *
 	 * @param array<string, mixed> $field  Field: key, label, type, value.
 	 * @param string               $plugin Form plugin ID.

@@ -9,7 +9,7 @@ The official [Emailit](https://emailit.com) plugin for WordPress. It sends every
 - **Retries:** timeouts, network errors, 429, 5xx, a rejected key or no credits put the email in a queue that retries for about 30 hours, with the same `Idempotency-Key` every time.
 - **Email log:** every email with its sender plugin and delivery status (delivered, opened, clicked, bounced, complained) from a signed webhook the plugin sets up. Read and resend emails.
 - **WooCommerce emails:** sent like every other email and tagged with their type and order (`wc_email`, `wc_order_id`). Store sync (customers, consent, orders, products, carts, back in stock, coupons), which this plugin did until 1.1.0, moves to a dedicated extension, Emailit for WooCommerce.
-- **Forms:** Contact Form 7, WPForms, Gravity Forms, Elementor Pro, Ninja Forms, Fluent Forms, Formidable Forms and Forminator submissions become contacts, audience subscribers and `c:form_submitted` events.
+- **Forms:** Contact Form 7, WPForms, Gravity Forms, Elementor Pro, Ninja Forms, Fluent Forms, Formidable Forms and Forminator submissions become contacts, audience subscribers and `c:form_submitted` events, which carry only the fields you list for each form.
 - **Users:** new WordPress users become contacts tagged with their role.
 
 Install it from [WordPress.org](https://wordpress.org/plugins/emailit/) or download the zip from [Releases](../../releases). The WordPress guide is at [emailit.com/docs/frameworks/wordpress](https://emailit.com/docs/frameworks/wordpress/).
@@ -41,7 +41,7 @@ wp_mail( $to, $subject, $body, array( 'X-Emailit-Meta-Invoice: 2026-0142' ) );
 | `emailit_webhook_<type>` | action | One event type, e.g. `emailit_webhook_email.bounced` |
 | `emailit_email_payload` | filter | The `POST /v2/emails` body |
 | `emailit_contact` | filter | A contact before it's sent to Emailit |
-| `emailit_form_field_shareable` | filter | Whether a submitted form field may be sent to Emailit (`$shareable`, `$field`, `$plugin`). Passwords, payment details, files, signatures and captcha answers never are |
+| `emailit_form_field_shareable` | filter | Whether a submitted form field may be sent to Emailit, even when it's listed for the `c:form_submitted` event (`$shareable`, `$field`, `$plugin`). Password, payment, file, signature and captcha fields aren't |
 | `emailit_retry_delays` | filter | Seconds before each retry |
 | `emailit_inline_limit` | filter | Emails one page load sends before queueing (default 10) |
 | `emailit_inline_wait` | filter | Seconds a page load may wait for the per-second limit (default 2) |

@@ -491,6 +491,7 @@ final class Admin {
 				'consent'  => isset( $form['consent'] ) && 'always' === $form['consent'] ? 'always' : 'checkbox',
 				'tags'     => isset( $form['tags'] ) ? sanitize_text_field( $form['tags'] ) : '',
 				'event'    => ! empty( $form['event'] ),
+				'fields'   => isset( $form['fields'] ) ? sanitize_text_field( $form['fields'] ) : '',
 			);
 		}
 		Integrations::save( 'forms', $forms );

@@ -4,7 +4,7 @@ Tags: email, smtp, email log, transactional email, wp mail
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,7 @@ Save people who fill in your forms as Emailit contacts, subscribe them to an aud
 * Formidable Forms
 * Forminator
 
-The plugin finds the email address, names and consent checkbox in each form by field type and label, so there's nothing to map. Passwords, payment details, file uploads, signatures and captcha answers are never sent to Emailit.
+The plugin finds the email address, names and consent checkbox in each form by field type and label, so there's nothing to map. Emailit gets those, and the c:form_submitted event adds the form's name and only the fields you list for it. Nothing else from a submission is sent.
 
 Nothing is sent until you connect a form on Emailit > Integrations.
 
@@ -131,15 +131,18 @@ This plugin connects to Emailit, an email delivery and marketing service. Withou
 * **Sending email** (api.emailit.com, or smtp.emailit.com when you choose SMTP): every email WordPress sends, with its recipients, sender, subject, content, headers, attachments and metadata (this site's address, the plugin that sent it, and for WooCommerce emails the email type and order number). Sent when WordPress sends an email, after you saved an API key.
 * **Account checks** (api.emailit.com): which domains are verified and which audiences exist, when you open the plugin's screens (cached for 12 hours and 10 minutes).
 * **Delivery tracking** (api.emailit.com): when you turn it on, the plugin creates a webhook in your Emailit workspace with this site's webhook address, and Emailit then sends delivery events to your site. Turning it off or deleting the plugin deletes that webhook.
-* **Contacts and events** (api.emailit.com): only for the integrations you turn on. Submissions of the forms you connect (email address, names and the form's fields, except passwords, payment details, file uploads, signatures and captcha answers) and new and updated WordPress users (email address, names, role).
+* **Contacts and events** (api.emailit.com): only for the integrations you turn on. Submissions of the forms you connect (email address, names, newsletter consent, and only the fields you list for the c:form_submitted event) and new and updated WordPress users (email address, names, role).
 
 Emailit [Terms of Service](https://emailit.com/terms-of-service/) and [Privacy Policy](https://emailit.com/privacy-policy/).
 
 == Changelog ==
 
+= 2.0.3 =
+* The c:form_submitted event carries only the fields you list for each form under Emailit > Integrations > Event fields. Nothing else from a submission is sent to Emailit. If your automations use form fields, list them there.
+
 = 2.0.2 =
 * Attachments of queued emails are stored base64 encoded in uploads/emailit, so a stored file can never run as code. Emails queued by earlier versions are still sent with their attachments.
-* Passwords, payment details, file uploads, signatures and captcha answers in form submissions are never sent to Emailit, now also from Fluent Forms, which doesn't say which type a submitted field is. Developers can exclude more fields with the `emailit_form_field_shareable` filter.
+* Form submissions leave out password, payment, file, signature and captcha fields, now also from Fluent Forms, which doesn't say which type a submitted field is. Developers can exclude more fields with the `emailit_form_field_shareable` filter.
 * The readme explains that delivery tracking is off until you turn it on, and what the plugin sends to Emailit.
 
 = 2.0.1 =
@@ -161,8 +164,11 @@ Emailit [Terms of Service](https://emailit.com/terms-of-service/) and [Privacy P
 
 == Upgrade Notice ==
 
+= 2.0.3 =
+The c:form_submitted event now carries only the fields you list for each form. If your automations use form fields, list them under Emailit > Integrations.
+
 = 2.0.2 =
-Form passwords, payment details and captcha answers are never sent to Emailit, and queued attachments are stored encoded.
+Form password, payment and captcha fields are left out, and queued attachments are stored encoded.
 
 = 2.0.1 =
 Updating from 1.x keeps customers' newsletter consent for Emailit for WooCommerce to import.

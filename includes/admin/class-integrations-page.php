@@ -230,6 +230,7 @@ final class Integrations_Page {
 							<th scope="col"><?php esc_html_e( 'When', 'emailit' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Tags', 'emailit' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Event', 'emailit' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Event fields', 'emailit' ); ?></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -250,6 +251,7 @@ final class Integrations_Page {
 								</td>
 								<td><input type="text" class="regular-text" name="<?php echo esc_attr( $base ); ?>[tags]" value="<?php echo esc_attr( (string) $fs['tags'] ); ?>" placeholder="contact-form" aria-label="<?php esc_attr_e( 'Tags', 'emailit' ); ?>" /></td>
 								<td><input type="checkbox" name="<?php echo esc_attr( $base ); ?>[event]" value="1" <?php checked( $fs['event'] ); ?> aria-label="<?php esc_attr_e( 'Send c:form_submitted', 'emailit' ); ?>" /></td>
+								<td><input type="text" class="regular-text" name="<?php echo esc_attr( $base ); ?>[fields]" value="<?php echo esc_attr( (string) $fs['fields'] ); ?>" placeholder="<?php esc_attr_e( 'company, phone', 'emailit' ); ?>" aria-label="<?php esc_attr_e( 'Fields to send with c:form_submitted', 'emailit' ); ?>" /></td>
 							</tr>
 						<?php endforeach; ?>
 					</tbody>
@@ -257,6 +259,7 @@ final class Integrations_Page {
 			<?php endforeach; ?>
 			<?php if ( $available ) : ?>
 				<p class="description"><?php esc_html_e( 'The plugin finds the email address, first and last name, and newsletter or consent checkboxes by their field type and label.', 'emailit' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Emailit gets those, and the c:form_submitted event adds the form\'s name and only the fields you list under Event fields, by name or label, separated by commas. Nothing else from a submission is sent.', 'emailit' ); ?></p>
 			<?php endif; ?>
 		</div>
 		<?php

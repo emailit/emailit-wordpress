@@ -3,7 +3,7 @@
  * Plugin Name:       Emailit
  * Plugin URI:        https://emailit.com/docs/frameworks/wordpress/
  * Description:       Sends WordPress email through the Emailit API with throttling, retries and an email log, and connects your forms and users to Emailit contacts, audiences and automations.
- * Version:           2.0.2
+ * Version:           2.0.3
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Emailit
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EMAILIT_VERSION', '2.0.2' );
+define( 'EMAILIT_VERSION', '2.0.3' );
 define( 'EMAILIT_FILE', __FILE__ );
 define( 'EMAILIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EMAILIT_URL', plugin_dir_url( __FILE__ ) );
